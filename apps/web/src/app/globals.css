@@ -4151,6 +4151,28 @@ tr:hover td {
   color: var(--muted);
   font-size: 13px;
 }
+.attention-panel {
+  padding: 16px 18px;
+}
+.attention-panel > .muted {
+  margin-top: 4px;
+  font-size: 11px;
+}
+.attention-panel > .overview-links {
+  grid-template-columns: 1fr;
+  padding-block: 8px;
+}
+/* These rows have no icon, so they need only the text and arrow columns. */
+.attention-panel .overview-link {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.attention-panel .overview-link strong {
+  display: inline;
+}
+.attention-panel > small {
+  color: var(--muted);
+  font-size: 11px;
+}
 .workspace-layout[data-theme="dark"] .overview-icon {
   background: #263e30;
   color: #b1d2bf;

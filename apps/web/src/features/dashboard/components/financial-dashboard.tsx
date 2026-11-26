@@ -59,6 +59,16 @@ export function FinancialDashboard({ api, permissions = [], navigate }: {
     summary.invoiceStatuses.every((item) => item.count === 0) &&
     Object.values(summary.attention).every((value) => Number(value) === 0);
   const currency = summary?.currency ?? "USD";
+  const attentionItems = summary
+    ? (
+        [
+          ["Overdue invoices", summary.attention.overdueInvoices, summary.metrics.overdueBalance, "invoices", "invoices:read"],
+          ["Unpaid bills", summary.attention.unpaidBills, summary.metrics.outstandingPayables, "accounts-payable", "accounts-payable:read"],
+          ["Expenses awaiting approval", summary.attention.pendingExpenses, null, "expenses", "expenses:approve"],
+          ["Standalone expenses awaiting settlement", summary.attention.unsettledExpenses, summary.attention.unsettledExpenseAmount, "expenses", "expenses:read"],
+        ] as const
+      ).filter(([, count, , , permission]) => Number(count) > 0 && permissions.includes(permission))
+    : [];
   const tooltipFormatter = (value: unknown) =>
     money(String(Array.isArray(value) ? (value[0] ?? 0) : (value ?? 0)), currency);
 
@@ -125,24 +135,25 @@ export function FinancialDashboard({ api, permissions = [], navigate }: {
               </article>
             ))}
           </div>
-          <section className="panel" aria-label="Financial attention">
+          <section className="panel attention-panel" aria-label="Financial attention">
             <h3>Needs attention</h3>
-            <p className="muted">Records dated through {summary.range.to}, using current approval and reversal states.
-              Balances include payments through that date. These are not immutable historical snapshots.</p>
-            <div className="overview-links">
-              {([
-                ["Overdue invoices", summary.attention.overdueInvoices, summary.metrics.overdueBalance, "invoices", "invoices:read"],
-                ["Unpaid bills", summary.attention.unpaidBills, summary.metrics.outstandingPayables, "accounts-payable", "accounts-payable:read"],
-                ["Expenses awaiting approval", summary.attention.pendingExpenses, null, "expenses", "expenses:approve"],
-                ["Standalone expenses awaiting settlement", summary.attention.unsettledExpenses, summary.attention.unsettledExpenseAmount, "expenses", "expenses:read"],
-              ] as const).filter(([, count, , , permission]) => count !== null && permissions.includes(permission)).map(([label, count, amount, tab]) => (
-                <button type="button" className="overview-link" key={label} disabled={!navigate} onClick={() => navigate?.(tab)}>
-                  <span><strong>{label}: {count}</strong>{amount !== null && <small> · {money(amount, currency)}</small>}</span>
-                  <span aria-hidden="true">→</span>
-                </button>
-              ))}
-            </div>
-            <small>Linked expenses are included in bill balances and excluded from standalone settlements.</small>
+            {attentionItems.length === 0 ? (
+              <p className="muted">Nothing needs your attention right now.</p>
+            ) : (
+              <>
+                <p className="muted">Records dated through {summary.range.to}, using current approval and reversal states.
+                  Balances include payments through that date. These are not immutable historical snapshots.</p>
+                <div className="overview-links">
+                  {attentionItems.map(([label, count, amount, tab]) => (
+                    <button type="button" className="overview-link" key={label} disabled={!navigate} onClick={() => navigate?.(tab)}>
+                      <span><strong>{label}: {count}</strong>{amount !== null && <small> · {money(amount, currency)}</small>}</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  ))}
+                </div>
+                <small>Linked expenses are included in bill balances and excluded from standalone settlements.</small>
+              </>
+            )}
           </section>
           {empty ? (
             <div className="panel dashboard-state">
