@@ -89,7 +89,10 @@ export default function TeamPage({
                     label={`Role for ${member.user?.fullName ?? "member"}`}
                     defaultValue={member.role}
                     disabled={busy}
-                    options={assignable.map((target) => ({ value: target, label: roleLabel(target) }))}
+                    options={assignable.map((target) => ({
+                      value: target,
+                      label: roleLabel(target),
+                    }))}
                   />
                   <button type="submit" className="button secondary compact" disabled={busy}>
                     Save role
@@ -102,56 +105,61 @@ export default function TeamPage({
           ))}
         </div>
       </section>
-      {assignable.length > 0 && <section className="panel form-panel">
-        <span className="eyebrow">Grow your team</span>
-        <h3>Add a team member</h3>
-        <p className="muted form-description">Create an account for this organization.</p>
-        <form onSubmit={create}>
-          <fieldset disabled={busy} className="form-fields">
-            <label>
-              Full name
-              <input name="fullName" required maxLength={120} placeholder="Team member’s name" />
-            </label>
-            <label>
-              Email
-              <input
-                name="email"
-                type="email"
-                required
-                maxLength={254}
-                placeholder="colleague@company.com"
-              />
-            </label>
-            <label>
-              Initial password
-              <PasswordInput
-                name="password"
-                visibilityLabel="initial password"
-                required
-                minLength={12}
-                maxLength={128}
-                placeholder="At least 12 characters"
-                autoComplete="new-password"
-              />
-            </label>
-            <label>
-              Role
-              <FormDropdown
-                key={formVersion}
-                name="role"
-                label="Role"
-                defaultValue="FINANCE_VIEWER"
-                disabled={busy}
-                options={assignable.map((target) => ({ value: target, label: roleLabel(target) }))}
-              />
-            </label>
-            <button type="submit" className="button primary">
-              {busy ? "Adding…" : "Add member +"}
-            </button>
-          </fieldset>
-        </form>
-        <p className="field-hint">Share the credentials privately with your colleague.</p>
-      </section>}
+      {assignable.length > 0 && (
+        <section className="panel form-panel">
+          <span className="eyebrow">Grow your team</span>
+          <h3>Add a team member</h3>
+          <p className="muted form-description">Create an account for this organization.</p>
+          <form onSubmit={create}>
+            <fieldset disabled={busy} className="form-fields">
+              <label>
+                Full name
+                <input name="fullName" required maxLength={120} placeholder="Team member’s name" />
+              </label>
+              <label>
+                Email
+                <input
+                  name="email"
+                  type="email"
+                  required
+                  maxLength={254}
+                  placeholder="colleague@company.com"
+                />
+              </label>
+              <label>
+                Initial password
+                <PasswordInput
+                  name="password"
+                  visibilityLabel="initial password"
+                  required
+                  minLength={12}
+                  maxLength={128}
+                  placeholder="At least 12 characters"
+                  autoComplete="new-password"
+                />
+              </label>
+              <label>
+                Role
+                <FormDropdown
+                  key={formVersion}
+                  name="role"
+                  label="Role"
+                  defaultValue="FINANCE_VIEWER"
+                  disabled={busy}
+                  options={assignable.map((target) => ({
+                    value: target,
+                    label: roleLabel(target),
+                  }))}
+                />
+              </label>
+              <button type="submit" className="button primary">
+                {busy ? "Adding…" : "Add member +"}
+              </button>
+            </fieldset>
+          </form>
+          <p className="field-hint">Share the credentials privately with your colleague.</p>
+        </section>
+      )}
     </PageLayout>
   );
 }

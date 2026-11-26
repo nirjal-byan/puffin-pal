@@ -4152,7 +4152,6 @@ tr:hover td {
   grid-template-columns: 1fr;
   padding-block: 8px;
 }
-/* These rows have no icon, so they need only the text and arrow columns. */
 .attention-panel .overview-link {
   grid-template-columns: minmax(0, 1fr) auto;
 }
@@ -7599,7 +7598,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   color: #66737a;
 }
 
-/* Shared layout for filter panels: equal columns, labels above equal-height controls. */
 .filter-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
@@ -7664,7 +7662,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   font-size: 11px;
 }
 
-/* Header controls share one height, radius and border. */
 .workspace-header .header-actions .currency-menu summary,
 .workspace-header .header-actions .tour-launch,
 .workspace-header .header-actions .icon-button,
@@ -7688,7 +7685,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   border-radius: 6px;
 }
 
-/* Reports: title on its own row, then period controls with matching heights. */
 .report-filter-bar {
   flex-direction: row;
   flex-wrap: wrap;

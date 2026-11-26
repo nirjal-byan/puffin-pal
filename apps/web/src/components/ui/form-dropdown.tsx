@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { Dropdown, type DropdownOption } from "./dropdown";
 
-/** A dropdown for forms that are read with FormData on submit. */
 export function FormDropdown({
   name,
   label,

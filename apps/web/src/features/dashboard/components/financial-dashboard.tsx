@@ -28,7 +28,11 @@ import {
 import { useFinancialSummary } from "../hooks/use-financial-summary";
 import { DashboardPeriodFilter } from "./dashboard-period-filter";
 
-export function FinancialDashboard({ api, permissions = [], navigate }: {
+export function FinancialDashboard({
+  api,
+  permissions = [],
+  navigate,
+}: {
   api: WorkspaceApi;
   permissions?: readonly Permission[];
   navigate?: (tab: Tab) => void;
@@ -62,10 +66,34 @@ export function FinancialDashboard({ api, permissions = [], navigate }: {
   const attentionItems = summary
     ? (
         [
-          ["Overdue invoices", summary.attention.overdueInvoices, summary.metrics.overdueBalance, "invoices", "invoices:read"],
-          ["Unpaid bills", summary.attention.unpaidBills, summary.metrics.outstandingPayables, "accounts-payable", "accounts-payable:read"],
-          ["Expenses awaiting approval", summary.attention.pendingExpenses, null, "expenses", "expenses:approve"],
-          ["Standalone expenses awaiting settlement", summary.attention.unsettledExpenses, summary.attention.unsettledExpenseAmount, "expenses", "expenses:read"],
+          [
+            "Overdue invoices",
+            summary.attention.overdueInvoices,
+            summary.metrics.overdueBalance,
+            "invoices",
+            "invoices:read",
+          ],
+          [
+            "Unpaid bills",
+            summary.attention.unpaidBills,
+            summary.metrics.outstandingPayables,
+            "accounts-payable",
+            "accounts-payable:read",
+          ],
+          [
+            "Expenses awaiting approval",
+            summary.attention.pendingExpenses,
+            null,
+            "expenses",
+            "expenses:approve",
+          ],
+          [
+            "Standalone expenses awaiting settlement",
+            summary.attention.unsettledExpenses,
+            summary.attention.unsettledExpenseAmount,
+            "expenses",
+            "expenses:read",
+          ],
         ] as const
       ).filter(([, count, , , permission]) => Number(count) > 0 && permissions.includes(permission))
     : [];
@@ -109,8 +137,11 @@ export function FinancialDashboard({ api, permissions = [], navigate }: {
         </div>
       ) : summary ? (
         <>
-          <p className="muted">{summary.range.from} – {summary.range.to} · {currency} only; no currency conversion.
-            Expenses use the organization currency. Other invoice, bill and payroll currencies are excluded.</p>
+          <p className="muted">
+            {summary.range.from} – {summary.range.to} · {currency} only; no currency conversion.
+            Expenses use the organization currency. Other invoice, bill and payroll currencies are
+            excluded.
+          </p>
           <div
             className="dashboard-kpi-grid"
             aria-label="Financial summary"
@@ -118,14 +149,34 @@ export function FinancialDashboard({ api, permissions = [], navigate }: {
           >
             {(
               [
-                ["Invoiced revenue", summary.metrics.invoicedRevenue, "Issued invoice value in this period"],
+                [
+                  "Invoiced revenue",
+                  summary.metrics.invoicedRevenue,
+                  "Issued invoice value in this period",
+                ],
                 ["Payments received", summary.metrics.paymentsReceived, "Collected in this period"],
                 ["Outstanding", summary.metrics.outstandingBalance, `As of ${summary.range.to}`],
                 ["Overdue", summary.metrics.overdueBalance, `Past due as of ${summary.range.to}`],
-                ["Approved expenses", summary.metrics.expenses, "Approved costs by expense date; not cash paid"],
-                ["Cash outflows", summary.metrics.cashOutflows, "Active payable payments + payroll payments"],
-                ["Outstanding payables", summary.metrics.outstandingPayables, `Approved bill balances as of ${summary.range.to}`],
-                ["Net cash flow", summary.metrics.netCashFlow, "Collections minus recorded cash outflows"],
+                [
+                  "Approved expenses",
+                  summary.metrics.expenses,
+                  "Approved costs by expense date; not cash paid",
+                ],
+                [
+                  "Cash outflows",
+                  summary.metrics.cashOutflows,
+                  "Active payable payments + payroll payments",
+                ],
+                [
+                  "Outstanding payables",
+                  summary.metrics.outstandingPayables,
+                  `Approved bill balances as of ${summary.range.to}`,
+                ],
+                [
+                  "Net cash flow",
+                  summary.metrics.netCashFlow,
+                  "Collections minus recorded cash outflows",
+                ],
               ] as const
             ).map(([label, value, detail]) => (
               <article className="dashboard-kpi" key={label}>
@@ -141,17 +192,34 @@ export function FinancialDashboard({ api, permissions = [], navigate }: {
               <p className="muted">Nothing needs your attention right now.</p>
             ) : (
               <>
-                <p className="muted">Records dated through {summary.range.to}, using current approval and reversal states.
-                  Balances include payments through that date. These are not immutable historical snapshots.</p>
+                <p className="muted">
+                  Records dated through {summary.range.to}, using current approval and reversal
+                  states. Balances include payments through that date. These are not immutable
+                  historical snapshots.
+                </p>
                 <div className="overview-links">
                   {attentionItems.map(([label, count, amount, tab]) => (
-                    <button type="button" className="overview-link" key={label} disabled={!navigate} onClick={() => navigate?.(tab)}>
-                      <span><strong>{label}: {count}</strong>{amount !== null && <small> · {money(amount, currency)}</small>}</span>
+                    <button
+                      type="button"
+                      className="overview-link"
+                      key={label}
+                      disabled={!navigate}
+                      onClick={() => navigate?.(tab)}
+                    >
+                      <span>
+                        <strong>
+                          {label}: {count}
+                        </strong>
+                        {amount !== null && <small> · {money(amount, currency)}</small>}
+                      </span>
                       <span aria-hidden="true">→</span>
                     </button>
                   ))}
                 </div>
-                <small>Linked expenses are included in bill balances and excluded from standalone settlements.</small>
+                <small>
+                  Linked expenses are included in bill balances and excluded from standalone
+                  settlements.
+                </small>
               </>
             )}
           </section>
@@ -171,7 +239,9 @@ export function FinancialDashboard({ api, permissions = [], navigate }: {
               >
                 <header>
                   <div>
-                    <span className="dashboard-chart-kicker">Issued value and recorded payments</span>
+                    <span className="dashboard-chart-kicker">
+                      Issued value and recorded payments
+                    </span>
                     <h3>Billing and cash movement ({currency})</h3>
                   </div>
                   <span>{title(summary.range.granularity)} view</span>
@@ -204,7 +274,16 @@ export function FinancialDashboard({ api, permissions = [], navigate }: {
                       dot={false}
                       activeDot={{ r: 4 }}
                     />
-                    {summary.metrics.cashOutflows !== null && <Line type="linear" dataKey="outflows" name="Cash outflows" stroke="#d16a62" strokeWidth={2.5} dot={false} />}
+                    {summary.metrics.cashOutflows !== null && (
+                      <Line
+                        type="linear"
+                        dataKey="outflows"
+                        name="Cash outflows"
+                        stroke="#d16a62"
+                        strokeWidth={2.5}
+                        dot={false}
+                      />
+                    )}
                   </LineChart>
                 </ResponsiveContainer>
                 <div className="dashboard-chart-key">

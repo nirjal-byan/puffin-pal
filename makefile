@@ -1,7 +1,12 @@
 .PHONY: build.packages database.seed install lint lint.fix prisma.format prisma.generate prisma.migrate.dev prisma.migrate.deploy prisma.reset run run.api run.web run.worker services.start services.stop typecheck dev services.up services.down db.generate db.sync db.plan db.migrate db.verify api.dev production.validate production.build production.start production.stop production.logs production.migrate production.migrations.verify production.health production.worker.restart production.rebuild
 
-# Print a green status line with Node so it works in cmd, PowerShell and POSIX shells.
 LOG = @node -e "console.log('\x1b[32m>>> ' + process.argv[1] + '\x1b[0m')"
+
+ifeq ($(OS),Windows_NT)
+DEV = node scripts/dev-windows.mjs
+else
+DEV = pnpm run dev
+endif
 
 PRODUCTION_ENV ?= .env.production
 PRODUCTION_COMPOSE = docker compose --env-file $(PRODUCTION_ENV) -f compose.production.yml
@@ -48,7 +53,7 @@ prisma.reset:
 
 run:
 	$(LOG) "Starting web, API, and background worker with Turborepo"
-	pnpm run dev
+	$(DEV)
 
 run.api:
 	$(LOG) "Starting API app"

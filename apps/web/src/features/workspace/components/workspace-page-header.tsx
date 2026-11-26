@@ -26,7 +26,6 @@ export function WorkspacePageHeader({
 }) {
   if (tab === "overview") return null;
   const canCreateInvoice = permissions.includes("invoices:create");
-  // Only these pages load through the workspace shell; the others fetch their own data.
   const canRefresh = ["clients", "members", "invoices"].includes(tab);
   return (
     <PageHeader

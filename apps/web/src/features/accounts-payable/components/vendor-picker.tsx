@@ -25,7 +25,6 @@ export function VendorPicker({
     sort: "name",
     order: "asc",
   });
-  // Search and paging appear only when the vendors do not fit in one list.
   const searchable = Boolean(records.filters.search) || records.page.total > records.limit;
   const options = [
     { value: "", label: emptyLabel },
