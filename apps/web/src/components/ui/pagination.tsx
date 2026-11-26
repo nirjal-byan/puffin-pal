@@ -1,3 +1,4 @@
+import { Dropdown } from "./dropdown";
 export function Pagination({
   total,
   offset,
@@ -24,21 +25,18 @@ export function Pagination({
           ? `${offset + 1}–${Math.min(offset + count, total)} of ${total} · Page ${Math.floor(offset / limit) + 1} of ${Math.max(1, Math.ceil(total / limit))}`
           : "No matching records"}
       </span>
-      <label>
-        Rows per page{" "}
-        <select
-          aria-label={`${label} page size`}
-          value={limit}
+      <div className="pagination-size">
+        <span>Rows per page</span>
+        <Dropdown
+          name="pageSize"
+          label={`${label} page size`}
+          searchable={false}
           disabled={loading}
-          onChange={(event) => onLimit(Number(event.target.value))}
-        >
-          {[10, 20, 50, 100].map((size) => (
-            <option key={size} value={size}>
-              {size}
-            </option>
-          ))}
-        </select>
-      </label>
+          value={String(limit)}
+          onChange={(value) => onLimit(Number(value))}
+          options={[10, 20, 50, 100].map((size) => ({ value: String(size), label: String(size) }))}
+        />
+      </div>
       <div>
         <button
           type="button"

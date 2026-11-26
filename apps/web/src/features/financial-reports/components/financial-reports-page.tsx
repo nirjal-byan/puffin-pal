@@ -15,6 +15,18 @@ import { DatePicker } from "@/components/ui/date-picker";
 
 type Preset = "month" | "previous-month" | "quarter" | "year" | "custom";
 
+const PRESET_LABELS = {
+  month: "This month",
+  "previous-month": "Last month",
+  quarter: "This quarter",
+  year: "This year",
+} as const;
+
+const formatDay = (value: string) =>
+  new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeZone: "UTC" }).format(
+    new Date(value),
+  );
+
 export default function FinancialReportsPage({
   api,
   currency,
@@ -64,9 +76,9 @@ export default function FinancialReportsPage({
       <section className="panel report-filter-bar">
         <div>
           <strong>Reporting period</strong>
-          <small>All totals are isolated to {currency}; no currency conversion is applied.</small>
+          <small>Amounts in {currency} only, with no currency conversion.</small>
         </div>
-        <div className="report-presets" role="group" aria-label="Reporting period">
+        <div className="dashboard-presets report-presets" role="group" aria-label="Reporting period">
           {(["month", "previous-month", "quarter", "year"] as const).map((item) => (
             <button
               type="button"
@@ -74,7 +86,7 @@ export default function FinancialReportsPage({
               className={`button compact ${preset === item ? "primary" : "secondary"}`}
               onClick={() => selectPreset(item)}
             >
-              {item.replace("-", " ")}
+              {PRESET_LABELS[item]}
             </button>
           ))}
         </div>
@@ -119,25 +131,26 @@ export default function FinancialReportsPage({
         : error ? <div className="panel" role="alert"><p>{error}</p><button className="button secondary" onClick={reload}>Try again</button></div>
         : loading ? <section className="panel loading" role="status">Loading financial reports…</section>
         : report ? <>
-      <p className="muted">{report.period.from} – {report.period.to} · {report.currency}. Balances are through the end date;
-        approval and reversal states reflect current records.</p>
+      <p className="report-period">
+        {formatDay(report.period.from)} – {formatDay(report.period.to)}
+      </p>
       <section className="report-summary-grid" aria-label="Financial summary">
         <ReportSummaryCard
           label="Issued revenue"
           value={<CurrencyDisplay currency={currency} value={report.revenue.issued} />}
-          note="Issued invoice value"
+          note="Total of invoices sent"
         />
         <ReportSummaryCard
           label="Collected"
           value={<CurrencyDisplay currency={currency} value={report.revenue.collected} />}
-          note="Recorded invoice payments"
+          note="Money clients have paid"
         />
         <ReportSummaryCard
           label="Operating costs"
           value={
             <CurrencyDisplay currency={currency} value={report.profitability.operatingCosts} />
           }
-          note="Approved expenses + gross payroll + employer contributions"
+          note="Expenses and payroll"
         />
         <ReportSummaryCard
           label="Operational profit"
@@ -146,16 +159,12 @@ export default function FinancialReportsPage({
               <CurrencyDisplay currency={currency} value={report.profitability.profit} />
             </span>
           }
-          note="Issued revenue minus supported costs"
+          note="Revenue minus costs"
         />
-      </section>
-      <section className="panel report-disclosure">
-        <strong>{report.basis.name}</strong>
-        {report.basis.disclosures.map((disclosure) => <p key={disclosure}>{disclosure}</p>)}
       </section>
       <section className="panel report-trend">
         <h3>Financial performance over time</h3>
-        <p>Issued revenue compared with approved expenses and finalized gross payroll plus employer contributions.</p>
+        <p>Revenue compared with costs (expenses and payroll).</p>
         <ReportChart rows={report.trend} currency={currency} />
       </section>
       <div className="report-two-column">
@@ -238,6 +247,11 @@ export default function FinancialReportsPage({
           period.
         </p>
       </section>
+      <details className="panel report-disclosure">
+        <summary>About these numbers</summary>
+        <p>Balances are as of the end date and use the current approval and reversal status.</p>
+        {report.basis.disclosures.map((disclosure) => <p key={disclosure}>{disclosure}</p>)}
+      </details>
       </> : null}
     </div>
   );

@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { Permission } from "@puffinpal/permissions";
+import { DatePicker } from "@/components/ui/date-picker";
+import { Dropdown } from "@/components/ui/dropdown";
 import { Pagination } from "@/components/ui/pagination";
 import { usePagedRecords } from "../hooks/use-paged-records";
 import { BillPaymentsTable } from "./bill-payments-table";
@@ -36,74 +38,82 @@ export function PagedPayments({
   }, [revision, reload]);
   return (
     <section aria-label={caption} aria-busy={records.loading}>
-      <div className="standard-form-grid">
+      <div className="filter-grid filter-grid-flush">
         <label>
           Payment method
-          <select
+          <Dropdown
+            name="method"
+            label="Payment method"
+            searchable={false}
             value={records.filters.method ?? ""}
-            onChange={(event) =>
-              records.setFilters({ ...records.filters, method: event.target.value })
-            }
-          >
-            <option value="">All methods</option>
-            {["BANK_TRANSFER", "CASH", "CARD", "CHEQUE", "OTHER"].map((value) => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
+            onChange={(method) => records.setFilters({ ...records.filters, method })}
+            options={[
+              { value: "", label: "All methods" },
+              { value: "BANK_TRANSFER", label: "Bank transfer" },
+              { value: "CASH", label: "Cash" },
+              { value: "CARD", label: "Card" },
+              { value: "CHEQUE", label: "Cheque" },
+              { value: "OTHER", label: "Other" },
+            ]}
+          />
         </label>
         <label>
           Reversal state
-          <select
+          <Dropdown
+            name="reversalState"
+            label="Reversal state"
+            searchable={false}
             value={records.filters.reversalState ?? "ALL"}
-            onChange={(event) =>
-              records.setFilters({ ...records.filters, reversalState: event.target.value })
-            }
-          >
-            {["ALL", "ACTIVE", "REVERSED"].map((value) => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
+            onChange={(reversalState) => records.setFilters({ ...records.filters, reversalState })}
+            options={[
+              { value: "ALL", label: "All" },
+              { value: "ACTIVE", label: "Active" },
+              { value: "REVERSED", label: "Reversed" },
+            ]}
+          />
         </label>
         <label>
           Paid from
-          <input
-            type="date"
+          <DatePicker
+            ariaLabel="Paid from"
             value={records.filters.from ?? ""}
-            onChange={(event) =>
-              records.setFilters({ ...records.filters, from: event.target.value })
-            }
+            onChange={(from) => records.setFilters({ ...records.filters, from })}
           />
         </label>
         <label>
           Paid through
-          <input
-            type="date"
-            min={records.filters.from}
+          <DatePicker
+            ariaLabel="Paid through"
             value={records.filters.to ?? ""}
-            onChange={(event) => records.setFilters({ ...records.filters, to: event.target.value })}
+            min={records.filters.from}
+            onChange={(to) => records.setFilters({ ...records.filters, to })}
           />
         </label>
         <label>
           Order
-          <select
-            value={records.filters.order}
-            onChange={(event) =>
-              records.setFilters({ ...records.filters, order: event.target.value })
+          <Dropdown
+            name="paymentOrder"
+            label="Order"
+            searchable={false}
+            value={records.filters.order ?? "desc"}
+            onChange={(order) => records.setFilters({ ...records.filters, order })}
+            options={[
+              { value: "desc", label: "Newest first" },
+              { value: "asc", label: "Oldest first" },
+            ]}
+          />
+        </label>
+        <div className="filter-grid-actions">
+          <button
+            type="button"
+            className="button secondary"
+            onClick={() =>
+              records.setFilters({ paginated: "true", sort: "paymentDate", order: "desc" })
             }
           >
-            <option value="desc">Newest first</option>
-            <option value="asc">Oldest first</option>
-          </select>
-        </label>
-        <button
-          type="button"
-          className="button secondary"
-          onClick={() =>
-            records.setFilters({ paginated: "true", sort: "paymentDate", order: "desc" })
-          }
-        >
-          Clear history filters
-        </button>
+            Clear history filters
+          </button>
+        </div>
       </div>
       {records.loading && <p role="status">Loading payment history…</p>}
       {records.error && (

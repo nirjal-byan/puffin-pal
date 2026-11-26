@@ -26,16 +26,8 @@ export function WorkspacePageHeader({
 }) {
   if (tab === "overview") return null;
   const canCreateInvoice = permissions.includes("invoices:create");
-  const hidesRefresh = [
-    "overview",
-    "access",
-    "profile",
-    "password",
-    "cash-flow",
-    "banking",
-    "payroll",
-    "payroll-automation",
-  ].includes(tab);
+  // Only these pages load through the workspace shell; the others fetch their own data.
+  const canRefresh = ["clients", "members", "invoices"].includes(tab);
   return (
     <PageHeader
       eyebrow={organizationName}
@@ -50,7 +42,7 @@ export function WorkspacePageHeader({
               + Create Invoice
             </Link>
           )}
-          {!creatingInvoice && !invoiceId && !hidesRefresh && allowed && (
+          {!creatingInvoice && !invoiceId && canRefresh && allowed && (
             <button
               className="button secondary"
               type="button"

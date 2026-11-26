@@ -13,9 +13,11 @@ export const useEffect = (...args) => runtime().useEffect(...args);
 export const useCallback = (...args) => runtime().useCallback(...args);
 export const useMemo = (...args) => runtime().useMemo(...args);
 export const useRef = (...args) => runtime().useRef(...args);
+export const useId = () => "test-id";
 `;
 const reactDomModule = `
 export const flushSync = (callback) => callback();
+export const createPortal = (children) => children;
 `;
 
 registerHooks({

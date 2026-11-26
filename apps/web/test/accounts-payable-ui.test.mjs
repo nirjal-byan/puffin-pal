@@ -155,5 +155,5 @@ test("pagination renders totals, active page, sizes, accessible labels and loadi
     }),
   );
   assert.match(loading, /No matching records/);
-  assert.equal((loading.match(/disabled=""/g) ?? []).length, 3);
+  assert.equal((loading.match(/disabled=""/g) ?? []).length, 4);
 });

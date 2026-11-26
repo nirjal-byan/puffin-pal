@@ -19,19 +19,7 @@ registerHooks({
         url: new URL(`../node_modules/${specifier}/index.js`, import.meta.url).href,
       };
     }
-    const result = next(specifier, context);
-    if (specifier === "react")
-      return {
-        ...result,
-        url: result.url + encodeURIComponent("\nexport const useId = () => 'test-id';"),
-      };
-    if (specifier === "react-dom")
-      return {
-        ...result,
-        url:
-          result.url + encodeURIComponent("\nexport const createPortal = (children) => children;"),
-      };
-    return result;
+    return next(specifier, context);
   },
   load(url, context, next) {
     if (url.startsWith("file:") && /\.tsx?$/.test(url))

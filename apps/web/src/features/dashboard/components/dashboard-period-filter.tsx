@@ -1,4 +1,5 @@
 import type { Dispatch, SetStateAction } from "react";
+import { DatePicker } from "@/components/ui/date-picker";
 import type { DashboardPreset } from "../types";
 import { dashboardPresetRange } from "../utils";
 
@@ -56,24 +57,20 @@ export function DashboardPeriodFilter({
         <div className="dashboard-custom-range">
           <label>
             From
-            <input
-              type="date"
+            <DatePicker
+              ariaLabel="From"
               value={draftRange.from}
               max={draftRange.to}
-              onChange={(event) =>
-                setDraftRange((current) => ({ ...current, from: event.target.value }))
-              }
+              onChange={(from) => setDraftRange((current) => ({ ...current, from }))}
             />
           </label>
           <label>
             To
-            <input
-              type="date"
+            <DatePicker
+              ariaLabel="To"
               value={draftRange.to}
               min={draftRange.from}
-              onChange={(event) =>
-                setDraftRange((current) => ({ ...current, to: event.target.value }))
-              }
+              onChange={(to) => setDraftRange((current) => ({ ...current, to }))}
             />
           </label>
           <button

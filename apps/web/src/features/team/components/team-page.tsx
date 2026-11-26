@@ -1,5 +1,6 @@
 "use client";
 import { PasswordInput } from "@/components/ui/password-input";
+import { FormDropdown } from "@/components/ui/form-dropdown";
 import PageLayout from "./team-layout";
 import { useState, type FormEvent } from "react";
 import { ROLES, canAssignRole, type Role } from "@puffinpal/permissions";
@@ -20,6 +21,7 @@ export default function TeamPage({
   onError: (error: unknown) => void;
 }) {
   const [busy, setBusy] = useState(false);
+  const [formVersion, setFormVersion] = useState(0);
   const assignable = ROLES.filter((target) => canAssignRole(role, target));
   async function create(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -37,6 +39,7 @@ export default function TeamPage({
         },
       });
       form.reset();
+      setFormVersion((version) => version + 1);
       onSaved("Team member added. They can now sign in with this organization’s slug.");
     } catch (error) {
       onError(error);
@@ -80,22 +83,14 @@ export default function TeamPage({
               </div>
               {canAssignRole(role, member.role) ? (
                 <form className="role-form" onSubmit={(event) => changeRole(event, member)}>
-                  <label className="sr-only" htmlFor={`role-${member.id}`}>
-                    Role for {member.user?.fullName}
-                  </label>
-                  <select
-                    id={`role-${member.id}`}
-                    name="role"
-                    defaultValue={member.role}
+                  <FormDropdown
                     key={member.role}
+                    name="role"
+                    label={`Role for ${member.user?.fullName ?? "member"}`}
+                    defaultValue={member.role}
                     disabled={busy}
-                  >
-                    {assignable.map((target) => (
-                      <option key={target} value={target}>
-                        {roleLabel(target)}
-                      </option>
-                    ))}
-                  </select>
+                    options={assignable.map((target) => ({ value: target, label: roleLabel(target) }))}
+                  />
                   <button type="submit" className="button secondary compact" disabled={busy}>
                     Save role
                   </button>
@@ -141,13 +136,14 @@ export default function TeamPage({
             </label>
             <label>
               Role
-              <select name="role" defaultValue="FINANCE_VIEWER">
-                {assignable.map((target) => (
-                  <option key={target} value={target}>
-                    {roleLabel(target)}
-                  </option>
-                ))}
-              </select>
+              <FormDropdown
+                key={formVersion}
+                name="role"
+                label="Role"
+                defaultValue="FINANCE_VIEWER"
+                disabled={busy}
+                options={assignable.map((target) => ({ value: target, label: roleLabel(target) }))}
+              />
             </label>
             <button type="submit" className="button primary">
               {busy ? "Adding…" : "Add member +"}

@@ -21,7 +21,7 @@ test("dashboard provides range controls, financial KPIs, and accessible analytic
     "Net cash flow",
   ])
     assert.match(source, new RegExp(label));
-  assert.match(filterSource, /type="date"/);
+  assert.match(filterSource, /<DatePicker/);
   assert.match(source, /role="img"/);
   assert.match(source, /No financial activity yet/);
   assert.match(source, /Try again/);

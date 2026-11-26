@@ -29,6 +29,7 @@ export function ExpenseFilters({
   return (
     <section className="panel expense-filters">
       <form
+        className="filter-grid"
         onSubmit={(event) => {
           event.preventDefault();
           onApply();
@@ -74,16 +75,20 @@ export function ExpenseFilters({
           />
         </label>
         <label>
-          Settlement status
-          <select
+          Payment status
+          <Dropdown
+            name="settlementFilter"
+            label="Payment status"
+            searchable={false}
             value={value.settlementStatus ?? ""}
-            onChange={(event) => onChange({ ...value, settlementStatus: event.target.value })}
-          >
-            <option value="">All settlements</option>
-            {["UNPAID", "PARTIALLY_PAID", "PAID"].map((value) => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
+            onChange={(settlementStatus) => onChange({ ...value, settlementStatus })}
+            options={[
+              { value: "", label: "All payments" },
+              { value: "UNPAID", label: "Unpaid" },
+              { value: "PARTIALLY_PAID", label: "Partially paid" },
+              { value: "PAID", label: "Paid" },
+            ]}
+          />
         </label>
         <label>
           Period
@@ -123,19 +128,21 @@ export function ExpenseFilters({
             ]}
           />
         </label>
-        <button className="button secondary" type="submit">
-          Apply filters
-        </button>
-        {onClear && (
-          <button className="button secondary" type="button" onClick={onClear}>
-            Clear filters
+        <div className="filter-grid-actions">
+          <button className="button secondary" type="submit">
+            Apply filters
           </button>
-        )}
-        {canCreate && (
-          <button className="button primary" type="button" onClick={onCreate}>
-            + Create Expense
-          </button>
-        )}
+          {onClear && (
+            <button className="button secondary" type="button" onClick={onClear}>
+              Clear filters
+            </button>
+          )}
+          {canCreate && (
+            <button className="button primary" type="button" onClick={onCreate}>
+              + Create Expense
+            </button>
+          )}
+        </div>
       </form>
     </section>
   );
