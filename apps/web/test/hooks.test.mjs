@@ -489,7 +489,7 @@ test("workspace does not duplicate requests owned by self-managed features", () 
   harness.unmount();
 });
 
-test("workspace theme initializes from preference and persists toggles without transitions", () => {
+test("workspace theme defaults to light and persists toggles without transitions", () => {
   const stored = new Map();
   globalThis.localStorage = {
     getItem: (key) => stored.get(key) ?? null,
@@ -505,10 +505,10 @@ test("workspace theme initializes from preference and persists toggles without t
   };
   const harness = createHookHarness(useWorkspaceTheme);
   let hook = harness.render();
-  assert.equal(hook.theme, "dark");
+  assert.equal(hook.theme, "light");
   hook.toggleTheme();
   hook = harness.render();
-  assert.equal(hook.theme, "light");
-  assert.equal(stored.get("puffinpal-theme"), "light");
+  assert.equal(hook.theme, "dark");
+  assert.equal(stored.get("puffinpal-theme"), "dark");
   harness.unmount();
 });

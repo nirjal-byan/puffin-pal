@@ -10,7 +10,7 @@ export function useWorkspaceTheme() {
     } catch {
       /* Local storage may be unavailable. */
     }
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return "light";
   });
   function toggleTheme() {
     const next = theme === "light" ? "dark" : "light";

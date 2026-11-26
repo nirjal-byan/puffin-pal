@@ -1,7 +1,12 @@
 import type { Permission } from "@puffinpal/permissions";
 import { Dropdown } from "@/components/ui/dropdown";
 import type { CashFlowScenario } from "../types";
-import { cashFlowSourceLabel } from "../utils";
+
+const SCENARIO_LABELS = {
+  CONSERVATIVE: "Cautious",
+  EXPECTED: "Likely",
+  OPTIMISTIC: "Best case",
+} as const;
 
 export function ForecastControls({
   scenario,
@@ -37,7 +42,7 @@ export function ForecastControls({
               className={`button ${scenario === value ? "primary" : "secondary"}`}
               onClick={() => onScenarioChange(value)}
             >
-              {cashFlowSourceLabel(value)}
+              {SCENARIO_LABELS[value]}
             </button>
           ))}
         </div>
@@ -79,7 +84,7 @@ export function ForecastControls({
         )}
         {permissions.includes("cash-flow:manage") && (
           <button type="button" className="button secondary" onClick={onConfigure}>
-            Configure
+            Settings
           </button>
         )}
       </div>
