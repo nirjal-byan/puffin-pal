@@ -971,7 +971,6 @@ export class PayrollService {
         ),
       );
     } catch {
-      // Finalized financial snapshots remain valid; failed queueing is visible and retryable.
       await this.db.orm.public.PayrollEntry.where({
         organizationId: this.organizationId,
         payrollRunId: id,

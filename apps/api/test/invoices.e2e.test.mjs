@@ -205,7 +205,6 @@ test("draft invoice creation: calculations, isolation, permissions, concurrency 
         })
           .select("id")
           .all();
-        // A throwaway database trigger forces a real mid-transaction DB failure.
         const sql = `CREATE FUNCTION fail_invoice_test_item() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.description = '__force_item_failure__' THEN RAISE EXCEPTION 'Test line item failure'; END IF; RETURN NEW; END $$; CREATE TRIGGER invoice_test_item_failure BEFORE INSERT ON invoice_items FOR EACH ROW EXECUTE FUNCTION fail_invoice_test_item();`;
         const setup = spawnSync(
           "docker",

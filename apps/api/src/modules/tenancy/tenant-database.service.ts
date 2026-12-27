@@ -51,7 +51,6 @@ export class TenantDatabaseService {
     });
   }
   async updateClient(id: string, input: UpdateClientDto) {
-    // Build a whitelist rather than passing arbitrary objects into the ORM.
     const data = {
       ...(input.name !== undefined ? { name: input.name.trim() } : {}),
       ...(input.email !== undefined ? { email: input.email } : {}),

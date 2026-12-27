@@ -8,7 +8,6 @@ import { ListObjectsV2Command, S3Client } from "@aws-sdk/client-s3";
 import { InvoicePdfService } from "../dist/src/modules/invoices/pdf/invoice-pdf.service.js";
 import { InvoicePdfStorageService } from "../dist/src/modules/invoices/pdf/invoice-pdf-storage.service.js";
 
-// This suite only runs against the disposable database owned by the runner.
 test("invoice issuance", async (t) => {
   const url = new URL(process.env.DATABASE_URL);
   assert.match(url.pathname, /^\/puffinpal_auth_test_/);

@@ -1,4 +1,3 @@
-// Windows may deliver Ctrl+C as a signal or a keystroke; handle both and stop every task.
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 

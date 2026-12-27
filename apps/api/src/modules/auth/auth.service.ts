@@ -157,8 +157,6 @@ export class AuthService {
   }
 
   async updateOnboarding(tenant: TenantContext, input: UpdateOnboardingDto) {
-    // Terminal states and legacy accounts never return to automatic onboarding.
-    // Manual replays are local UI state and do not change this record.
     await this.db.orm.public.User.where({
       id: tenant.userId,
       organizationId: tenant.organizationId,

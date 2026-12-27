@@ -35,7 +35,6 @@ test("onboarding registration, persistence, authentication and tenant isolation"
     assert.equal(me.user.onboardingStatus, "IN_PROGRESS");
     assert.equal(me.user.onboardingStep, "invoices");
     assert.equal((await request("/auth/me", second.accessToken, undefined, "GET")).user.onboardingStatus, "PENDING");
-    // Current tour IDs must survive the HTTP validation and persistence layers.
     for (const step of ["overview", "billing", "spending", "cash-flow", "people", "payroll", "payroll-automation", "people", "welcome"]) {
       assert.equal((await request(path, first.accessToken, { status: "IN_PROGRESS", step })).onboardingStep, step);
       assert.equal((await request("/auth/me", first.accessToken, undefined, "GET")).user.onboardingStep, step);
@@ -46,8 +45,6 @@ test("onboarding registration, persistence, authentication and tenant isolation"
     await request(path, second.accessToken, { status: "SKIPPED", step: "welcome" });
     const login = await request("/auth/login", null, { organizationSlug: "tour-second", email: "tour@test.example", password }, "POST");
     assert.equal(login.user.onboardingStatus, "SKIPPED");
-    // Default must preserve the experience of pre-existing users, including accounts
-    // provisioned through older tooling that doesn't specify onboarding fields.
     const legacy = await db.orm.public.User.create({ organizationId: first.organization.id, email: "legacy@test.example", fullName: "Legacy", passwordHash: "unused-test-hash" });
     assert.equal(legacy.onboardingStatus, "LEGACY");
   } finally { await app.close(); }

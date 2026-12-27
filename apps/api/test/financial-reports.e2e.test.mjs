@@ -152,7 +152,7 @@ test("financial reports aggregate authoritative tenant records without cross-ten
     assert.equal(dashboard.metrics.expenses, "10.00");
     assert.equal(dashboard.metrics.outstandingPayables, "6.00");
     assert.equal(dashboard.attention.unpaidBills, 1);
-    assert.equal(dashboard.attention.unsettledExpenses, 0); // linked cost belongs to its bill
+    assert.equal(dashboard.attention.unsettledExpenses, 0);
     assert.equal(dashboard.trend.reduce((sum, p) => sum + Number(p.outflows), 0), 4);
     const clipped = await request("/dashboard/financial-summary?from=2026-06-16&to=2026-08-01", owner.accessToken, undefined, "GET");
     assert.equal(clipped.range.granularity, "week");

@@ -3,7 +3,6 @@ import { randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { config } from "dotenv";
 
-// Own a disposable database. Never migrate, seed or truncate the development DB during tests.
 const requestedTests = process.argv.slice(2);
 if (
   requestedTests.some((file) => !/^test\/[a-z-]+\.e2e\.test\.mjs$/.test(file))

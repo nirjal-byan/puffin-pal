@@ -506,7 +506,6 @@ export class WorkforceService {
             )
               expanded.push({ ...row, date: dateInstant(observed.toString()) });
           } catch {
-            // February 29 holidays occur only in leap years.
           }
         }
       }

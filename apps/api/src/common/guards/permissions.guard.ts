@@ -20,7 +20,6 @@ export class PermissionsGuard implements CanActivate {
       targets,
     );
     const tenant = context.switchToHttp().getRequest<AuthenticatedRequest>().auth;
-    // New protected routes must explicitly declare their permission policy.
     if (
       !tenant ||
       !permissions?.length ||

@@ -56,8 +56,6 @@ test("updates are scoped to authenticated identity and terminal statuses cannot 
   }
 });
 
-// Exercise the actual UI definitions against request validation rather than duplicating
-// the current step list here: adding a frontend step must keep this contract passing.
 test("every frontend step is accepted for progress, skip and completion", async () => {
   for (const { id: step } of TOUR_STEPS) {
     for (const status of ["IN_PROGRESS", "SKIPPED", "COMPLETED"]) {
