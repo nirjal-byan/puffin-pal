@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { Permission } from "@puffinpal/permissions";
-import type { WorkspaceApi } from "@/lib/api";
+import type { WorkspaceApi } from "@/types/api";
 import {
   CurrencyDisplay,
   ReportChart,

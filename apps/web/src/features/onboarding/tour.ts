@@ -1,5 +1,5 @@
 import type { Permission } from "@puffinpal/permissions";
-import type { User } from "@/lib/api";
+import type { User } from "@/types/auth";
 
 export interface TutorialStep {
   id: string;

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import type { WorkspaceApi } from "@/lib/api";
-import { errorMessage } from "@/lib/api";
+import type { WorkspaceApi } from "@/types/api";
+import { errorMessage } from "@/utils/error";
 import { createInvoiceExport, downloadInvoiceExport, getInvoiceExport } from "../api/invoices";
 import type { InvoiceExportStatus } from "../types/invoice.types";
 

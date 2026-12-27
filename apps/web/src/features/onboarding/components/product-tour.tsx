@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { errorMessage, type Session, type WorkspaceApi } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { Session } from "@/types/auth";
+import type { WorkspaceApi } from "@/types/api";
 import {
   adjacentStep,
   initialTour,

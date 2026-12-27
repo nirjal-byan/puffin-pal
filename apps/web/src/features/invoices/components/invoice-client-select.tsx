@@ -2,7 +2,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Dropdown } from "@/components/ui/dropdown";
-import { errorMessage, type Client, type WorkspaceApi } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { Client } from "@/types/records";
+import type { WorkspaceApi } from "@/types/api";
 export function InvoiceClientSelect({
   api,
   initialClient,

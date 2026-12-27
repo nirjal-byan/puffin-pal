@@ -1,9 +1,9 @@
 "use client";
 import PageLayout from "./clients-layout";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import type { Client } from "@/lib/api";
+import type { Client } from "@/types/records";
+import type { WorkspaceApi } from "@/types/api";
 
-import type { WorkspaceApi } from "@/lib/api";
 export default function ClientsPage({
   clients,
   canCreate,

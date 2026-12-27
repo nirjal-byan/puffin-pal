@@ -6,15 +6,11 @@ import { InvoiceDetailPage } from "@/features/invoices/components/invoice-detail
 import { ProductTour } from "@/features/onboarding/components/product-tour";
 import { recentlyCreatedInvoice } from "@/features/invoices/api/invoices";
 import type { Permission } from "@puffinpal/permissions";
-import {
-  ApiError,
-  apiRequest,
-  errorMessage,
-  roleLabel,
-  type Profile,
-  type Session,
-} from "@/lib/api";
-import type { WorkspaceApi } from "@/lib/api";
+import { ApiError, errorMessage } from "@/utils/error";
+import { apiRequest } from "@/lib/api";
+import { roleLabel } from "@/utils/role";
+import type { Profile, Session } from "@/types/auth";
+import type { WorkspaceApi } from "@/types/api";
 import { NAV, sectionForTab, resolveTab, tabHref, type Tab } from "@/lib/navigation";
 import { Navbar } from "@/components/layout/navbar";
 import { Sidebar } from "@/components/layout/sidebar";

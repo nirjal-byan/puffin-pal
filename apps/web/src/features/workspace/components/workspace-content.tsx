@@ -1,5 +1,7 @@
 import type { Permission } from "@puffinpal/permissions";
-import type { Client, FinancialRecord, Member, Profile, Session, WorkspaceApi } from "@/lib/api";
+import type { Client, FinancialRecord, Member } from "@/types/records";
+import type { Profile, Session } from "@/types/auth";
+import type { WorkspaceApi } from "@/types/api";
 import type { Tab } from "@/lib/navigation";
 import AccountsPayablePage from "@/features/accounts-payable/components/accounts-payable-page";
 import BankingPage from "@/features/banking/components/banking-page";

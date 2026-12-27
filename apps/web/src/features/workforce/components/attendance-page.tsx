@@ -1,7 +1,8 @@
 "use client";
 import type { Permission } from "@puffinpal/permissions";
 import { useCallback, useEffect, useState } from "react";
-import { errorMessage, type WorkspaceApi } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { WorkspaceApi } from "@/types/api";
 import { loadAttendance, loadAttendanceSummary, loadEmployees } from "../services/workforce-api";
 import type {
   AttendanceCorrection,

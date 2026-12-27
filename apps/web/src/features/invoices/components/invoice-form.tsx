@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { ApiError, errorMessage, type WorkspaceApi } from "@/lib/api";
+import { ApiError, errorMessage } from "@/utils/error";
+import type { WorkspaceApi } from "@/types/api";
 import { useCreateInvoice } from "../hooks/use-create-invoice";
 import {
   addLine,

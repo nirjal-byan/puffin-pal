@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { errorMessage, type WorkspaceApi } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { WorkspaceApi } from "@/types/api";
 import { loadEmployeeWorkspace } from "../services/employees-api";
 import type { Department, Employee, MemberSummary } from "../types/employee.types";
 

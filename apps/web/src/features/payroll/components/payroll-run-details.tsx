@@ -1,6 +1,6 @@
 import type { Permission } from "@puffinpal/permissions";
 import { AppModal } from "@/components/ui/app-modal";
-import type { WorkspaceApi } from "@/lib/api";
+import type { WorkspaceApi } from "@/types/api";
 import type { PayrollDetails, PayrollEntry, WorkforceReview } from "../types";
 import { PayrollEntriesTable } from "./payroll-entries-table";
 import { PayrollStatutory } from "./payroll-statutory";

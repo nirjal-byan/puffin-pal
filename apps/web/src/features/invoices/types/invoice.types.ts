@@ -1,4 +1,4 @@
-import type { FinancialRecord, InvoiceItem } from "@/lib/api";
+import type { FinancialRecord, InvoiceItem } from "@/types/records";
 export interface InvoiceLine {
   id: string;
   description: string;
@@ -43,7 +43,7 @@ export interface InvoiceDetail extends Omit<CreatedInvoice, "status"> {
   currency: string | null;
   version: number;
   clientId: string;
-  client: import("../../../lib/api").Client;
+  client: import("../../../types/records").Client;
   issueDate: string;
   dueDate: string;
   notes: string | null;

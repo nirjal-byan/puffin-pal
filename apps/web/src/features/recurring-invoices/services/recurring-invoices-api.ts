@@ -1,4 +1,5 @@
-import type { Client, WorkspaceApi } from "@/lib/api";
+import type { Client } from "@/types/records";
+import type { WorkspaceApi } from "@/types/api";
 import type { RecurringOccurrence, RecurringSchedule } from "../types";
 
 export async function loadRecurringWorkspace(api: WorkspaceApi) {

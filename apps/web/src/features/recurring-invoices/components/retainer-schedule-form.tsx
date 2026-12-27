@@ -1,5 +1,5 @@
 import type { Permission } from "@puffinpal/permissions";
-import type { Client } from "@/lib/api";
+import type { Client } from "@/types/records";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Dropdown } from "@/components/ui/dropdown";
 import { FormModal } from "@/components/ui/form-modal";

@@ -2,7 +2,8 @@
 
 import type { Permission } from "@puffinpal/permissions";
 import { useCallback, useState } from "react";
-import { errorMessage, type WorkspaceApi } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { WorkspaceApi } from "@/types/api";
 import {
   createSalaryStructure,
   loadEmployee,

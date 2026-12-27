@@ -3,8 +3,9 @@ import Link from "next/link";
 import type { Permission } from "@puffinpal/permissions";
 import { InvoiceActions } from "./invoice-actions";
 import { useEffect, useState } from "react";
-import { errorMessage, type FinancialRecord, type InvoiceItem } from "@/lib/api";
-import type { WorkspaceApi } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { FinancialRecord, InvoiceItem } from "@/types/records";
+import type { WorkspaceApi } from "@/types/api";
 import { InvoiceBulkExport } from "./invoice-bulk-export";
 
 type FinancialTab = "invoices" | "expenses" | "retainers";

@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { Permission } from "@puffinpal/permissions";
-import { ApiError, errorMessage, type WorkspaceApi } from "@/lib/api";
+import { ApiError, errorMessage } from "@/utils/error";
+import type { WorkspaceApi } from "@/types/api";
 import { issueInvoice } from "../api/invoices";
 import { canIssueInvoice } from "../schemas/invoice.schema";
 import type { InvoiceDetail } from "../types/invoice.types";

@@ -1,7 +1,7 @@
 "use client";
 
 import type { Permission } from "@puffinpal/permissions";
-import type { WorkspaceApi } from "@/lib/api";
+import type { WorkspaceApi } from "@/types/api";
 import { PayrollAutomation } from "./payroll-automation";
 import { PayrollStatutory } from "./payroll-statutory";
 

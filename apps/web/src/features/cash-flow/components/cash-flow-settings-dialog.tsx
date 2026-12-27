@@ -3,7 +3,8 @@ import { useState, type FormEvent } from "react";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Dropdown } from "@/components/ui/dropdown";
 import { FormModal } from "@/components/ui/form-modal";
-import { errorMessage, type WorkspaceApi } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { WorkspaceApi } from "@/types/api";
 import type { CashFlowConfiguration } from "../types";
 
 export function CashFlowSettingsDialog({

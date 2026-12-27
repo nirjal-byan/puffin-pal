@@ -3,8 +3,8 @@
 import { FormModal } from "@/components/ui/form-modal";
 import { useState } from "react";
 import type { Permission } from "@puffinpal/permissions";
-import type { WorkspaceApi } from "@/lib/api";
-import { errorMessage } from "@/lib/api";
+import type { WorkspaceApi } from "@/types/api";
+import { errorMessage } from "@/utils/error";
 import { DEFAULT_IMPORT_MAPPING as defaultMapping } from "../constants";
 import type {
   BankImportPreview,
@@ -60,7 +60,9 @@ export default function BankingPage({
   const [importModal, setImportModal] = useState(false);
   const [batchModal, setBatchModal] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [checklistUpdate, setChecklistUpdate] = useState<{ batch: Batch; item: BatchItem } | null>(null);
+  const [checklistUpdate, setChecklistUpdate] = useState<{ batch: Batch; item: BatchItem } | null>(
+    null,
+  );
   const [paymentReference, setPaymentReference] = useState("");
   const [account, setAccount] = useState({
     displayName: "",
@@ -196,7 +198,9 @@ export default function BankingPage({
         },
       });
       setChecklistUpdate(null);
-      onSaved("Payment checklist updated. Payroll balances are unchanged; record payments in Payroll.");
+      onSaved(
+        "Payment checklist updated. Payroll balances are unchanged; record payments in Payroll.",
+      );
       await load();
     } catch (failure) {
       setError(errorMessage(failure));
@@ -263,11 +267,27 @@ export default function BankingPage({
           onSubmit={() => saveChecklistItem(checklistUpdate.batch, checklistUpdate.item, "PAID")}
           submitLabel="Confirm checklist completion"
         >
-          <p>{checklistUpdate.item.employeeName} · {checklistUpdate.batch.currency} {checklistUpdate.item.amount}</p>
-          <p>This updates tracking only. It does not transfer money, record a payroll payment, or reduce the payroll balance. Record the actual payment in Payroll.</p>
-          {error && <p className="alert" role="alert">{error}</p>}
-          <label>Payment reference (optional)
-            <input maxLength={120} value={paymentReference} disabled={busy} onChange={(event) => setPaymentReference(event.target.value)} />
+          <p>
+            {checklistUpdate.item.employeeName} · {checklistUpdate.batch.currency}{" "}
+            {checklistUpdate.item.amount}
+          </p>
+          <p>
+            This updates tracking only. It does not transfer money, record a payroll payment, or
+            reduce the payroll balance. Record the actual payment in Payroll.
+          </p>
+          {error && (
+            <p className="alert" role="alert">
+              {error}
+            </p>
+          )}
+          <label>
+            Payment reference (optional)
+            <input
+              maxLength={120}
+              value={paymentReference}
+              disabled={busy}
+              onChange={(event) => setPaymentReference(event.target.value)}
+            />
           </label>
         </FormModal>
       )}

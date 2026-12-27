@@ -1,4 +1,4 @@
-import type { WorkspaceApi } from "@/lib/api";
+import type { WorkspaceApi } from "@/types/api";
 import type { InvoiceDetail, RecordPaymentPayload } from "../types/invoice.types";
 import type { InvoiceExportStatus } from "../types/invoice.types";
 

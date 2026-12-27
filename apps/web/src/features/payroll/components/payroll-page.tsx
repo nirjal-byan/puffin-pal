@@ -2,7 +2,8 @@
 
 import type { Permission } from "@puffinpal/permissions";
 import { useEffect, useState } from "react";
-import { errorMessage, type WorkspaceApi } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { WorkspaceApi } from "@/types/api";
 import type { PayrollEmployeeOption as EmployeeOption, PayrollEntry, PayrollRun } from "../types";
 import { initialPayrollDates } from "../utils";
 import { usePayrollRuns } from "../hooks/use-payroll-runs";

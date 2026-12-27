@@ -1,11 +1,7 @@
 import { useEffect, useState } from "react";
-import {
-  errorMessage,
-  type Client,
-  type FinancialRecord,
-  type Member,
-  type WorkspaceApi,
-} from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { Client, FinancialRecord, Member } from "@/types/records";
+import type { WorkspaceApi } from "@/types/api";
 import type { Tab } from "@/lib/navigation";
 
 const SELF_MANAGED_TABS = new Set<Tab>([

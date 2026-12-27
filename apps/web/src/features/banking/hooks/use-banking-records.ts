@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { errorMessage, type WorkspaceApi } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { WorkspaceApi } from "@/types/api";
 import type { BankAccount, BankImport, BankTransaction, PaymentBatch } from "../types";
 
 export function useBankingRecords(api: WorkspaceApi) {

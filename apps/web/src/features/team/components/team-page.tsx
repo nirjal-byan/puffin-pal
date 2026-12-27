@@ -4,8 +4,9 @@ import { FormDropdown } from "@/components/ui/form-dropdown";
 import PageLayout from "./team-layout";
 import { useState, type FormEvent } from "react";
 import { ROLES, canAssignRole, type Role } from "@puffinpal/permissions";
-import { roleLabel, type Member } from "@/lib/api";
-import type { WorkspaceApi } from "@/lib/api";
+import { roleLabel } from "@/utils/role";
+import type { Member } from "@/types/records";
+import type { WorkspaceApi } from "@/types/api";
 
 export default function TeamPage({
   members,

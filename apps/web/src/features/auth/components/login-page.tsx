@@ -5,7 +5,9 @@ import { createRegistrationDraft } from "@/lib/registration";
 import { RegistrationFields } from "./registration-fields";
 import { LoginFields } from "./login-fields";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { apiRequest, errorMessage, type Session } from "@/lib/api";
+import { apiRequest } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { Session } from "@/types/auth";
 
 export default function LoginPage({
   initialSlug,

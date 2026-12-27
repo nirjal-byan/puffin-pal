@@ -1,4 +1,4 @@
-import type { WorkspaceApi } from "@/lib/api";
+import type { WorkspaceApi } from "@/types/api";
 import type {
   Department,
   Employee,

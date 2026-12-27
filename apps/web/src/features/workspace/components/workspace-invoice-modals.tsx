@@ -2,7 +2,7 @@ import { AppModal } from "@/components/ui/app-modal";
 import { InvoiceDetailPage } from "@/features/invoices/components/invoice-detail-page";
 import { InvoiceForm } from "@/features/invoices/components/invoice-form";
 import type { Permission } from "@puffinpal/permissions";
-import type { WorkspaceApi } from "@/lib/api";
+import type { WorkspaceApi } from "@/types/api";
 
 export function WorkspaceInvoiceModals({
   creating,

@@ -14,7 +14,8 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { errorMessage, type WorkspaceApi } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { WorkspaceApi } from "@/types/api";
 import { CashFlowKpi } from "./cash-flow-kpi";
 import type { CashFlowForecast, CashFlowScenario } from "../types";
 import { cashFlowChartData, cashFlowSourceLabel } from "../utils";

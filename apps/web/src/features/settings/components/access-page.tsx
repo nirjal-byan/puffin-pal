@@ -1,5 +1,5 @@
 import type { Permission } from "@puffinpal/permissions";
-import type { Session } from "@/lib/api";
+import type { Session } from "@/types/auth";
 import AccessLayout from "./access-layout";
 export default function AccessPage({
   session,

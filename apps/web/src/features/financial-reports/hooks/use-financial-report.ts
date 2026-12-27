@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { errorMessage, type WorkspaceApi } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { WorkspaceApi } from "@/types/api";
 import type { FinancialReport } from "../types";
 
 export function useFinancialReport(api: WorkspaceApi, query: string, valid: boolean) {

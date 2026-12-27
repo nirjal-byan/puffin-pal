@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Permission } from "@puffinpal/permissions";
-import { ApiError, errorMessage, type WorkspaceApi } from "@/lib/api";
+import { ApiError, errorMessage } from "@/utils/error";
+import type { WorkspaceApi } from "@/types/api";
 import { deleteInvoice } from "../api/invoices";
 import { draftActions } from "../schemas/invoice.schema";
 

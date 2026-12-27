@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { errorMessage, type WorkspaceApi } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { WorkspaceApi } from "@/types/api";
 import type { ExpensePage } from "../types";
 import { expensePeriodRange } from "../utils";
 import type { ExpenseFiltersValue } from "../components/expense-filters";

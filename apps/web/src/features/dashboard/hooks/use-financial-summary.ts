@@ -1,11 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { errorMessage, type WorkspaceApi } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { WorkspaceApi } from "@/types/api";
 import type { FinancialSummary } from "../types";
 
 export function useFinancialSummary(api: WorkspaceApi, range: { from: string; to: string }) {
-  const [stored, setSummary] = useState<{ from: string; to: string; data: FinancialSummary } | null>(null);
+  const [stored, setSummary] = useState<{
+    from: string;
+    to: string;
+    data: FinancialSummary;
+  } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
@@ -21,7 +26,8 @@ export function useFinancialSummary(api: WorkspaceApi, range: { from: string; to
           `/dashboard/financial-summary?from=${range.from}&to=${range.to}`,
           { signal: controller.signal },
         );
-        if (!controller.signal.aborted) setSummary({ from: range.from, to: range.to, data: result });
+        if (!controller.signal.aborted)
+          setSummary({ from: range.from, to: range.to, data: result });
       } catch (failure) {
         if (!controller.signal.aborted) setError(errorMessage(failure));
       } finally {
@@ -33,5 +39,10 @@ export function useFinancialSummary(api: WorkspaceApi, range: { from: string; to
 
   const reload = useCallback(() => setRevision((value) => value + 1), []);
   const current = stored?.from === range.from && stored?.to === range.to;
-  return { summary: current ? stored.data : null, loading: loading || (!current && !error), error, reload };
+  return {
+    summary: current ? stored.data : null,
+    loading: loading || (!current && !error),
+    error,
+    reload,
+  };
 }

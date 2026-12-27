@@ -1,7 +1,9 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import type { Permission } from "@puffinpal/permissions";
-import { errorMessage, type Client, type WorkspaceApi } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { Client } from "@/types/records";
+import type { WorkspaceApi } from "@/types/api";
 import { loadRecurringSchedule, loadRecurringWorkspace } from "../services/recurring-invoices-api";
 import {
   emptyRecurringForm,

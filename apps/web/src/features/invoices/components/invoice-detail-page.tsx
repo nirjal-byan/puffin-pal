@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Permission } from "@puffinpal/permissions";
-import { ApiError, errorMessage, type WorkspaceApi } from "@/lib/api";
+import { ApiError, errorMessage } from "@/utils/error";
+import type { WorkspaceApi } from "@/types/api";
 import { getInvoice } from "../api/invoices";
 import { draftActions } from "../schemas/invoice.schema";
 import type { InvoiceDetail } from "../types/invoice.types";
@@ -155,7 +156,6 @@ export function InvoiceDetailView({
   invoice: InvoiceDetail;
   currency: string;
 }) {
-  // Keep decimal strings intact; organization currency is a display convention.
   const amount = (value: string) => `${invoice.currency ?? currency} ${value}`;
   return (
     <section className="panel invoice-document">

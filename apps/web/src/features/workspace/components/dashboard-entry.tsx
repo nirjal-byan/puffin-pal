@@ -2,15 +2,14 @@
 import { Suspense, useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import {
   apiRequest,
-  ApiError,
-  errorMessage,
   getActiveSession,
   getServerSession,
   refreshSession,
   setActiveSession,
   subscribeSession,
-  type Profile,
 } from "@/lib/api";
+import { ApiError, errorMessage } from "@/utils/error";
+import type { Profile } from "@/types/auth";
 import type { Tab } from "@/lib/navigation";
 import LoginPage from "@/features/auth/components/login-page";
 import WorkspacePage from "./workspace-page";

@@ -17,7 +17,7 @@ import {
 } from "recharts";
 import type { Permission } from "@puffinpal/permissions";
 import type { Tab } from "@/lib/navigation";
-import type { WorkspaceApi } from "@/lib/api";
+import type { WorkspaceApi } from "@/types/api";
 import type { DashboardPreset as Preset } from "../types";
 import {
   DASHBOARD_CHART_COLORS as COLORS,

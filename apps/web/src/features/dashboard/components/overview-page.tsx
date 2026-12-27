@@ -1,4 +1,5 @@
-import type { Session, WorkspaceApi } from "@/lib/api";
+import type { Session } from "@/types/auth";
+import type { WorkspaceApi } from "@/types/api";
 import { NAV, ICON_PATHS, DESCRIPTION, type Tab } from "@/lib/navigation";
 import OverviewLayout from "./overview-layout";
 import { FinancialDashboard } from "./financial-dashboard";
