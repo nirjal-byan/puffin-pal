@@ -196,31 +196,6 @@ export function resolveTab(
   return NAV.some((item) => item.key === section) ? (section as Tab) : fallback;
 }
 
-export const ICON_PATHS: Record<Tab, string> = {
-  overview: "M2 2h6v6H2z M12 2h6v6h-6z M2 12h6v6H2z M12 12h6v6h-6z",
-  profile: "M10 10a4 4 0 1 0 0-8a4 4 0 1 0 0 8 M3 18v-1a7 7 0 0 1 14 0v1",
-  password: "M5 8V6a5 5 0 0 1 10 0v2 M3 8h14v10H3z M10 12v3",
-  clients: "M4 3h12v14H4z M8 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M7 14v-1a3 3 0 0 1 6 0v1",
-  invoices: "M5 2h10v16l-2-1-3 1-3-1-2 1z M8 6h4 M8 10h4",
-  expenses: "M3 14l5-5 3 3 6-8 M12 4h5v5",
-  vendors: "M3 5h14v12H3z M6 2h8v3 M6 9h8 M6 13h5",
-  "accounts-payable": "M4 2h12v16H4z M7 6h6 M7 10h6 M7 14h3",
-  retainers: "M16 7a6 6 0 0 0-10-2L3 8 M3 3v5h5 M4 13a6 6 0 0 0 10 2l3-3 M17 17v-5h-5",
-  payroll: "M10 2v16 M14 5H8a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H6",
-  "payroll-automation": "M16 7a6 6 0 0 0-10-2L3 8 M3 3v5h5 M4 13a6 6 0 0 0 10 2l3-3 M17 17v-5h-5",
-  "cash-flow": "M2 14l4-4 4 3 7-8 M13 5h4v4",
-  banking: "M2 7h16 M4 7v8 M8 7v8 M12 7v8 M16 7v8 M2 16h16 M10 2l8 4H2z",
-  reports: "M3 17V9h3v8 M9 17V3h3v14 M15 17V6h3v11 M2 17h17",
-  members:
-    "M7 9a3 3 0 1 0 0-6a3 3 0 1 0 0 6 M2 17v-2a5 5 0 0 1 10 0v2 M14 4a3 3 0 0 1 0 6 M15 12a4 4 0 0 1 3 4v1",
-  employees: "M10 10a4 4 0 1 0 0-8a4 4 0 1 0 0 8 M3 18v-1a7 7 0 0 1 14 0v1 M15 3h3 M16.5 1.5v3",
-  workforce: "M3 4h14v13H3z M6 2v4 M14 2v4 M3 8h14 M6 11h2 M10 11h2 M14 11h1 M6 14h2 M10 14h2",
-  attendance: "M10 3a7 7 0 1 0 0 14a7 7 0 1 0 0-14 M10 6v4l3 2",
-  leave: "M4 4h12v14H4z M7 2v4 M13 2v4 M4 8h12 M7 12h2 M11 12h2",
-  overtime: "M10 3a7 7 0 1 0 0 14a7 7 0 1 0 0-14 M10 6v4h4",
-  access: "M10 2l7 3v5c0 4-7 8-7 8S3 14 3 10V5z M7 10l2 2 4-4",
-};
-
 export const DESCRIPTION: Record<Tab, string> = {
   overview: "A clear starting point for your business.",
   profile: "Keep your personal information up to date.",
