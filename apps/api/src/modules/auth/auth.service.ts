@@ -98,30 +98,36 @@ export class AuthService {
   }
 
   async login(input: LoginDto) {
-    const organization = await this.db.orm.public.Organization.where({
-      slug: input.organizationSlug,
-    })
-      .select("id")
-      .first();
-    const user = organization
-      ? await this.db.orm.public.User.where({
-          organizationId: organization.id,
-          email: input.email,
-        }).first()
-      : null;
-    const valid = await verifyPassword(input.password, user?.passwordHash ?? DUMMY_HASH);
-    if (!valid || !organization || !user) throw new UnauthorizedException("Invalid credentials");
-    const membership = await this.db.orm.public.Membership.where({
-      organizationId: organization.id,
-      userId: user.id,
-    }).first();
-    if (!membership || !isRole(membership.role))
-      throw new UnauthorizedException("Invalid credentials");
-    return this.session({
-      organizationId: organization.id,
-      userId: user.id,
-      role: membership.role,
-    });
+    const accounts = await this.matchingAccounts(input);
+    const [account] = accounts;
+    if (!account) throw new UnauthorizedException("Invalid credentials");
+    if (accounts.length === 1) return this.session(account.tenant);
+    return { organizations: accounts.map((item) => item.organization) };
+  }
+
+  private async matchingAccounts({ email, password, organizationSlug }: LoginDto) {
+    const users = await this.db.orm.public.User.where({ email })
+      .select("id", "organizationId", "passwordHash")
+      .all();
+    if (!users.length) await verifyPassword(password, DUMMY_HASH);
+    const accounts = [];
+    for (const user of users) {
+      if (!(await verifyPassword(password, user.passwordHash))) continue;
+      const organization = await this.db.orm.public.Organization.where({ id: user.organizationId })
+        .select("name", "slug")
+        .first();
+      const membership = await this.db.orm.public.Membership.where({
+        organizationId: user.organizationId,
+        userId: user.id,
+      }).first();
+      if (!organization || !membership || !isRole(membership.role)) continue;
+      if (organizationSlug && organization.slug !== organizationSlug) continue;
+      accounts.push({
+        organization,
+        tenant: { organizationId: user.organizationId, userId: user.id, role: membership.role },
+      });
+    }
+    return accounts.sort((a, b) => a.organization.name.localeCompare(b.organization.name));
   }
 
   async me(tenant: TenantContext) {

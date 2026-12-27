@@ -19,7 +19,11 @@ import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 import { Throttle, ThrottlerGuard } from "@nestjs/throttler";
 import { AuthService } from "./auth.service.js";
 import { ChangePasswordDto, UpdateProfileDto, LoginDto, SignupDto } from "./auth.dto.js";
-import { CurrentTenant, Public, RequirePermissions } from "../../common/decorators/auth.decorators.js";
+import {
+  CurrentTenant,
+  Public,
+  RequirePermissions,
+} from "../../common/decorators/auth.decorators.js";
 import type { TenantContext } from "../../common/types/auth.types.js";
 
 @ApiTags("auth")
@@ -51,9 +55,10 @@ export class AuthController {
     @Res({ passthrough: true }) response: Response,
   ) {
     this.checkOrigin(request);
-    const session = await this.auth.login(input);
-    await this.setRefreshCookie(response, session.user.id, session.organization.id);
-    return session;
+    const result = await this.auth.login(input);
+    if ("accessToken" in result)
+      await this.setRefreshCookie(response, result.user.id, result.organization.id);
+    return result;
   }
   @Get("me")
   @ApiBearerAuth()

@@ -16,15 +16,7 @@ import { ROLES, type Role } from "@puffinpal/permissions";
 
 const normalize = ({ value }: { value: unknown }) =>
   typeof value === "string" ? value.trim().toLowerCase() : value;
-export class LoginDto {
-  @ApiProperty({ example: "my-company" })
-  @Transform(normalize)
-  @IsString()
-  @MinLength(3)
-  @MaxLength(63)
-  @Matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
-  organizationSlug!: string;
-
+export class CredentialsDto {
   @ApiProperty({ example: "owner@example.com" })
   @Transform(normalize)
   @IsEmail()
@@ -37,7 +29,25 @@ export class LoginDto {
   @MaxLength(128)
   password!: string;
 }
-export class SignupDto extends LoginDto {
+export class LoginDto extends CredentialsDto {
+  @ApiProperty({ required: false, example: "my-company" })
+  @IsOptional()
+  @Transform(normalize)
+  @IsString()
+  @MinLength(3)
+  @MaxLength(63)
+  @Matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+  organizationSlug?: string;
+}
+export class SignupDto extends CredentialsDto {
+  @ApiProperty({ example: "my-company" })
+  @Transform(normalize)
+  @IsString()
+  @MinLength(3)
+  @MaxLength(63)
+  @Matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+  organizationSlug!: string;
+
   @ApiProperty({
     required: false,
     enum: ["USD", "EUR", "GBP", "NPR", "INR", "AUD", "CAD", "JPY", "CNY", "CHF", "SGD", "AED"],

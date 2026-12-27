@@ -11,6 +11,7 @@ test("authentication, tenant isolation, live roles and credential abuse protecti
     new URL(process.env.DATABASE_URL).pathname,
     /^\/puffinpal_auth_test_/,
   );
+  process.env.TRUST_PROXY_HOPS = "1";
   const app = await createApplication(true);
   await app.listen(0, "127.0.0.1");
   const db = app.get(DATABASE);
@@ -236,6 +237,32 @@ test("authentication, tenant isolation, live roles and credential abuse protecti
         await expect("/auth/refresh", { method: "POST" }, 401);
       },
     );
+    await t.test("login needs only an email address and password", async () => {
+      const headers = { "x-forwarded-for": "203.0.113.10" };
+      const signIn = (body) => expect("/auth/login", { method: "POST", body, headers }, 200);
+      const direct = await signIn({ email: "owner@example.test", password });
+      if (direct.accessToken) assert.equal(direct.user.email, "owner@example.test");
+      else assert.ok(direct.organizations.length > 1);
+      const shared = { fullName: "Shared", email: "shared@example.test", password };
+      for (const token of [tokenA, tokenB])
+        await expect(
+          "/members",
+          { method: "POST", token, body: { ...shared, role: "FINANCE_VIEWER" } },
+          201,
+        );
+      const choice = await signIn({ email: shared.email, password });
+      assert.equal(choice.accessToken, undefined);
+      assert.deepEqual(
+        choice.organizations.map((item) => item.slug),
+        ["tenant-a", "tenant-b"],
+      );
+      const chosen = await signIn({
+        email: shared.email,
+        password,
+        organizationSlug: "tenant-b",
+      });
+      assert.equal(chosen.organization.slug, "tenant-b");
+    });
     await t.test(
       "invalid credentials are generic and tokens are verified strictly",
       async () => {
