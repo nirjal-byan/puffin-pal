@@ -3,9 +3,10 @@ import { roleLabel } from "@/utils/role";
 import type { Session } from "@/types/auth";
 import Link from "next/link";
 import Image from "next/image";
+import { ChevronDown, LogOut, Settings } from "lucide-react";
+import { NAV_ICONS } from "@/components/layout/nav-icons";
 import {
   NAV,
-  ICON_PATHS,
   canAccessNavigationItem,
   sectionForTab,
   tabHref,
@@ -27,7 +28,6 @@ export function Sidebar({
   const section = sectionForTab(tab, area);
   return (
     <aside className="sidebar">
-      <h2 className="sidebar-title">{section?.label ?? "My access"}</h2>
       <div className="organization-card">
         <span className={`organization-icon${session.organization.logoUrl ? " has-image" : ""}`}>
           {session.organization.logoUrl ? (
@@ -43,49 +43,35 @@ export function Sidebar({
             session.organization.name.slice(0, 1).toUpperCase()
           )}
         </span>
-        <div>
-          <strong>{session.organization.name}</strong>
-        </div>
+        <strong>{session.organization.name}</strong>
       </div>
       <nav aria-label={`${section.label} navigation`}>
-        {section ? (
+        <details className="nav-section" key={section.key} open>
+          <summary>
+            <ChevronDown size={14} aria-hidden="true" />
+            {section.sidebarLabel}
+          </summary>
           <div className="nav-group">
-            <span className="nav-label">{section.sidebarLabel}</span>
             {section.tabs
               .filter((key) => canAccessNavigationItem(key, session.permissions))
               .map((key) => NAV.find((item) => item.key === key)!)
-              .map((item) => (
-                <Link
-                  data-tour={`nav-${item.key}`}
-                  href={tabHref(item.key)}
-                  key={item.key}
-                  aria-current={tab === item.key ? "page" : undefined}
-                  className={`nav-item ${tab === item.key ? "selected" : ""}`}
-                >
-                  <span aria-hidden="true">
-                    <svg
-                      width="17"
-                      height="17"
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.25"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d={ICON_PATHS[item.key]} />
-                    </svg>
-                  </span>
-                  {item.sidebarLabel ?? item.label}
-                </Link>
-              ))}
+              .map((item) => {
+                const Icon = NAV_ICONS[item.key];
+                return (
+                  <Link
+                    data-tour={`nav-${item.key}`}
+                    href={tabHref(item.key)}
+                    key={item.key}
+                    aria-current={tab === item.key ? "page" : undefined}
+                    className={`nav-item ${tab === item.key ? "selected" : ""}`}
+                  >
+                    <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
+                    {item.sidebarLabel ?? item.label}
+                  </Link>
+                );
+              })}
           </div>
-        ) : (
-          <p className="sidebar-context-note">
-            Review your role and permissions here. Choose a section above to return to your
-            workspace.
-          </p>
-        )}
+        </details>
       </nav>
       <div className="sidebar-bottom">
         <div className="account">
@@ -103,14 +89,28 @@ export function Sidebar({
               session.user.fullName.slice(0, 1).toUpperCase()
             )}
           </span>
-          <div>
+          <div className="account-details">
             <strong>{session.user.fullName}</strong>
             <small>{roleLabel(session.role)}</small>
           </div>
+          <Link
+            className="account-action"
+            href={tabHref("profile")}
+            aria-label="Account settings"
+            title="Account settings"
+          >
+            <Settings size={16} strokeWidth={1.75} aria-hidden="true" />
+          </Link>
+          <button
+            className="account-action"
+            type="button"
+            aria-label="Sign out"
+            title="Sign out"
+            onClick={() => onSignOut()}
+          >
+            <LogOut size={16} strokeWidth={1.75} aria-hidden="true" />
+          </button>
         </div>
-        <button className="sign-out" type="button" onClick={() => onSignOut()}>
-          Sign out ↗
-        </button>
       </div>
     </aside>
   );
