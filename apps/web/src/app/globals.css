@@ -9,7 +9,6 @@
   color-scheme: light;
 }
 
-/* Financial reporting */
 .financial-reports {
   display: grid;
   gap: 16px;
@@ -681,7 +680,6 @@ small {
 .light {
   color: #a6ceff;
 }
-/* Frame the transparent logo without its surrounding padding. */
 .brand {
   display: block;
   position: relative;
@@ -1264,7 +1262,6 @@ small {
   flex: 1;
   min-width: 0;
 }
-/* Keep the desktop shell stationary; only the main pane scrolls. */
 @media (min-width: 761px) {
   .workspace-layout {
     height: 100dvh;
@@ -1968,7 +1965,6 @@ tr:hover td {
   }
 }
 
-/* Compact workspace chrome, with a neutral typeface and quiet surfaces. */
 .workspace-layout {
   --background: #fff;
   --foreground: #263238;
@@ -2599,7 +2595,6 @@ tr:hover td {
   }
 }
 
-/* Animate theme surfaces without changing layout or button motion. */
 .workspace-layout,
 .workspace-layout
   :where(
@@ -2730,7 +2725,6 @@ tr:hover td {
   }
 }
 
-/* Sweep the newly selected theme across the viewport from left to right. */
 @keyframes theme-wipe-in {
   from {
     clip-path: inset(0 100% 0 0);
@@ -3135,7 +3129,6 @@ tr:hover td {
   }
 }
 
-/* One clean border and focus ring for the complete phone control. */
 .registration-layout .phone-input-group {
   position: relative;
   align-items: stretch;
@@ -4214,7 +4207,6 @@ tr:hover td {
   color: #0754d6;
 }
 
-/* Invoice creation uses the dashboard's existing panel and form styling. */
 .invoice-form-actions {
   display: flex;
   align-items: center;
@@ -4619,7 +4611,6 @@ tr:hover td {
   margin-left: auto;
 }
 
-/* Section navigation stays available on every screen size. */
 .header-shortcuts a {
   text-decoration: none;
   white-space: nowrap;
@@ -4649,7 +4640,6 @@ tr:hover td {
   }
 }
 
-/* Fade content without moving text or changing its layout. */
 .page-transition,
 .registration-step:not([hidden]) {
   animation: workspace-page-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -4684,7 +4674,6 @@ tr:hover td {
   }
 }
 
-/* A photographic login panel with readable, editable product copy. */
 .auth-story.login-story {
   background: #040910;
 }
@@ -4806,7 +4795,6 @@ tr:hover td {
   }
 }
 
-/* Invoice detail, draft actions and permanent deletion confirmation. */
 .invoice-actions {
   display: flex;
   flex-wrap: wrap;
@@ -5828,7 +5816,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   }
 }
 
-/* Guided product tour: keep the real target visible while blocking mutations. */
 .tour-layer {
   position: fixed;
   inset: 0;
@@ -6084,7 +6071,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   height: 1rem;
   accent-color: var(--brand-blue);
 }
-/* Recurring billing */
 .recurring-toolbar {
   display: flex;
   align-items: center;
@@ -7302,7 +7288,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
     border-left: 0;
   }
 }
-/* Banking workspace */
 .banking-page {
   display: grid;
   gap: 16px;
