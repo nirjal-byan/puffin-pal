@@ -2,7 +2,7 @@
 import { ThemeSwitch } from "@/components/layout/theme-switch";
 import { NotificationBell } from "@/components/layout/notification-bell";
 import { Brand } from "@/components/layout/brand";
-import type { Session } from "@/lib/api";
+import type { Session } from "@/types/auth";
 import Link from "next/link";
 import {
   sectionForTab,

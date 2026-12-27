@@ -2,9 +2,9 @@
 import { PasswordInput } from "@/components/ui/password-input";
 import { ProfilePictureSettings } from "@/components/shared/profile-picture-settings";
 import { useState, type FormEvent } from "react";
-import type { Profile, User } from "@/lib/api";
-import { errorMessage } from "@/lib/api";
-import type { WorkspaceApi } from "@/lib/api";
+import type { Profile, User } from "@/types/auth";
+import { errorMessage } from "@/utils/error";
+import type { WorkspaceApi } from "@/types/api";
 
 export function SettingsPanel({
   mode,

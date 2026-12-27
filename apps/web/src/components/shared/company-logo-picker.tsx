@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { prepareCompanyLogo } from "@/lib/company-logo";
-import { errorMessage } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
 
 export function CompanyLogoPicker({
   value,

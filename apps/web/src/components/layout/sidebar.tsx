@@ -1,5 +1,6 @@
 "use client";
-import { roleLabel, type Session } from "@/lib/api";
+import { roleLabel } from "@/utils/role";
+import type { Session } from "@/types/auth";
 import Link from "next/link";
 import Image from "next/image";
 import {

@@ -1,6 +1,8 @@
 "use client";
 import { useRef, useState, type FormEvent } from "react";
-import { errorMessage, type Profile, type User, type WorkspaceApi } from "@/lib/api";
+import { errorMessage } from "@/utils/error";
+import type { Profile, User } from "@/types/auth";
+import type { WorkspaceApi } from "@/types/api";
 import { CompanyLogoPicker } from "@/components/shared/company-logo-picker";
 
 export function ProfilePictureSettings({
