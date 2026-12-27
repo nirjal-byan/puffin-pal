@@ -14,7 +14,6 @@ import type { WorkspaceApi } from "@/types/api";
 import { NAV, sectionForTab, resolveTab, tabHref, type Tab } from "@/lib/navigation";
 import { Navbar } from "@/components/layout/navbar";
 import { Sidebar } from "@/components/layout/sidebar";
-import { Footer } from "@/components/layout/footer";
 import { DocumentTitle } from "@/components/layout/document-title";
 import { Snackbar } from "@/components/ui/snackbar";
 import { useNotifications } from "@/providers/notification-provider";
@@ -269,7 +268,6 @@ export default function WorkspacePage({
             currency={session.organization.currency}
             onNavigate={(href) => router.push(href)}
           />
-          <Footer />
         </div>
       </main>
     </WorkspaceLayout>
