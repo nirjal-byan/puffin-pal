@@ -682,23 +682,13 @@ small {
 }
 .brand {
   display: block;
-  position: relative;
-  width: 154px;
-  aspect-ratio: 3.56;
-  overflow: hidden;
+  width: 44px;
   flex-shrink: 0;
 }
-.brand-logo {
-  position: absolute;
-  width: 106%;
-  max-width: none;
+.brand img {
+  display: block;
+  width: 100%;
   height: auto;
-  left: -3.17%;
-  top: -20.35%;
-}
-.brand-logo-light {
-  filter: brightness(0) invert(1);
-  clip-path: inset(0 0 0 32%);
 }
 .button {
   position: relative;
@@ -907,7 +897,7 @@ small {
   z-index: -1;
 }
 .auth-story > .brand {
-  width: 180px;
+  width: 64px;
   z-index: 1;
 }
 .business-visual {
@@ -1028,7 +1018,7 @@ small {
   margin-bottom: 24px;
 }
 .auth-card-brand .brand {
-  width: 125px;
+  width: 64px;
 }
 .auth-form-card h2 {
   text-align: center;
@@ -1149,9 +1139,6 @@ small {
   position: sticky;
   top: 0;
   height: 100vh;
-}
-.sidebar .brand {
-  margin: 0 12px 35px;
 }
 .organization-card {
   border: 1px solid var(--border);
@@ -1588,7 +1575,7 @@ tr:hover td {
     padding: 24px;
   }
   .auth-story > .brand {
-    width: 150px;
+    width: 64px;
   }
   .business-visual,
   .story-foot {
@@ -1618,13 +1605,6 @@ tr:hover td {
     height: auto;
     position: relative;
     padding: 16px;
-  }
-  .sidebar .brand {
-    margin: 0;
-    font-size: 23px;
-  }
-  .sidebar .brand {
-    width: 148px;
   }
   .organization-card {
     margin: 16px 0 13px;
@@ -1941,7 +1921,7 @@ tr:hover td {
   border-bottom: 1px solid var(--border);
 }
 .workspace-header .brand {
-  width: 108px;
+  width: 38px;
 }
 .header-divider {
   width: 1px;

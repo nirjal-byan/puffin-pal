@@ -50,7 +50,7 @@ export default function LoginLayout({
   return (
     <main className={`auth-layout ${signup ? "registration-layout" : ""}`}>
       <section className={`auth-story login-story ${signup ? "signup-story" : ""}`}>
-        <Brand inverted />
+        <Brand />
         <Image
           src={signup ? "/images/signup-earthrise.jpg" : "/images/login-spacewalk.jpg"}
           alt=""

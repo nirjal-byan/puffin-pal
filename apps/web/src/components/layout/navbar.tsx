@@ -34,7 +34,7 @@ export function Navbar({
   const currency = currencyDetails(session.organization.currency);
   return (
     <header className="workspace-header">
-      <Brand inverted={theme === "dark"} />
+      <Brand />
       <span className="header-divider" aria-hidden="true" />
       <span className="header-workspace-name">{session.organization.name}</span>
       <nav className="header-shortcuts" aria-label="Platform navigation">
