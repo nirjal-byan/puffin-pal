@@ -1,6 +1,6 @@
 # Authentication, tenancy and permissions
 
-Users remain organization-scoped. Login requires organization slug, email and password.
+Users remain organization-scoped. Login requires only email and password.
 The same email may have separate credentials in different organizations.
 
 Start the API with `make run.api` and open `http://localhost:3001/api/docs`.
@@ -29,8 +29,10 @@ Passwords keep PuffinPal's existing minimum of 12 characters.
 Roles and organization IDs cannot be supplied in this payload. Organization slugs
 and email addresses are normalized to lowercase.
 
-Login: `POST /api/v1/auth/login` with `organizationSlug`, `email` and `password`.
-Both return a 15-minute `accessToken`, safe user/organization details, current role
+Login: `POST /api/v1/auth/login` with `email` and `password`. If the password matches
+accounts in more than one organization, the response is `{ "organizations": [{ "name", "slug" }] }`
+with no tokens; repeat the request with the chosen `organizationSlug`.
+Successful signup and login return a 15-minute `accessToken`, safe user/organization details, current role
 and permissions. Paste the token into Swagger's **Authorize** dialog, or send
 `Authorization: Bearer <accessToken>`. Tokens are bound to issuer `puffinpal` and audience
 `puffinpal-api`; only HS256 is accepted. Signup/login also set a seven-day HttpOnly
