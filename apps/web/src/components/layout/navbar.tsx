@@ -12,6 +12,7 @@ import {
   type NavigationSection,
 } from "@/lib/navigation";
 import { currencyDetails } from "@/lib/currencies";
+import { CountryFlag } from "@/components/ui/country-flag";
 
 export function Navbar({
   session,
@@ -57,11 +58,11 @@ export function Navbar({
       <div className="header-actions">
         <details className="currency-menu">
           <summary aria-label={`Workspace currency: ${currency.code}`}>
-            <span aria-hidden="true">{currency.flag}</span> {currency.code}
+            <CountryFlag country={currency.country} /> {currency.code}
           </summary>
           <div className="currency-menu-panel">
             <strong>
-              <span aria-hidden="true">{currency.flag}</span> {currency.code}
+              <CountryFlag country={currency.country} /> {currency.code}
             </strong>
             <span>{currency.name}</span>
             <small>Workspace currency</small>

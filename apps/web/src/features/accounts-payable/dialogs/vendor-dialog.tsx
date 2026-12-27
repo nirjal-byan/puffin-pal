@@ -1,6 +1,6 @@
-import { Dropdown } from "@/components/ui/dropdown";
 import { FormField, FormModal, FormModalIntro, FormModalSection } from "@/components/ui/form-modal";
-import { PAYABLE_CURRENCY_OPTIONS } from "../constants";
+import { CurrencyDropdown } from "@/components/ui/currency-dropdown";
+import { PAYABLE_CURRENCIES } from "../constants";
 import type { VendorFormValue } from "../types";
 export function VendorDialog({
   editing = false,
@@ -58,22 +58,14 @@ export function VendorDialog({
               />
             </FormField>
             <FormField label="Currency">
-              <Dropdown
+              <CurrencyDropdown
                 name="vendor-currency"
                 label="Vendor currency"
+                codes={PAYABLE_CURRENCIES}
+                codeOnly
                 searchable={false}
                 value={value.defaultCurrency}
                 onChange={(defaultCurrency) => onChange({ ...value, defaultCurrency })}
-                options={
-                  PAYABLE_CURRENCY_OPTIONS.some(
-                    ({ value: currency }) => currency === value.defaultCurrency,
-                  )
-                    ? PAYABLE_CURRENCY_OPTIONS
-                    : [
-                        ...PAYABLE_CURRENCY_OPTIONS,
-                        { value: value.defaultCurrency, label: value.defaultCurrency },
-                      ]
-                }
               />
             </FormField>
             <FormField label="Payment terms (days)">

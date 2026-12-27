@@ -1,8 +1,8 @@
 import { VendorPicker } from "../components/vendor-picker";
 import { DatePicker } from "@/components/ui/date-picker";
-import { Dropdown } from "@/components/ui/dropdown";
 import { FormField, FormModal, FormModalIntro, FormModalSection } from "@/components/ui/form-modal";
-import { PAYABLE_CURRENCY_OPTIONS } from "../constants";
+import { CurrencyDropdown } from "@/components/ui/currency-dropdown";
+import { PAYABLE_CURRENCIES } from "../constants";
 import { emptyBillItem } from "../services/payables-api";
 import type { BillFormValue, Vendor } from "../types";
 
@@ -84,22 +84,14 @@ export function BillDialog({
               />
             </FormField>
             <FormField label="Currency">
-              <Dropdown
+              <CurrencyDropdown
                 name="bill-currency"
                 label="Bill currency"
+                codes={PAYABLE_CURRENCIES}
+                codeOnly
                 searchable={false}
                 value={value.currency}
                 onChange={(currency) => onChange({ ...value, currency })}
-                options={
-                  PAYABLE_CURRENCY_OPTIONS.some(
-                    ({ value: currency }) => currency === value.currency,
-                  )
-                    ? PAYABLE_CURRENCY_OPTIONS
-                    : [
-                        ...PAYABLE_CURRENCY_OPTIONS,
-                        { value: value.currency, label: value.currency },
-                      ]
-                }
               />
             </FormField>
             <FormField label="Issue date">

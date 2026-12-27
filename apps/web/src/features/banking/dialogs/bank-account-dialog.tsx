@@ -1,4 +1,3 @@
-import { Dropdown } from "@/components/ui/dropdown";
 import {
   FormCheckbox,
   FormField,
@@ -6,6 +5,7 @@ import {
   FormModalIntro,
   FormModalSection,
 } from "@/components/ui/form-modal";
+import { CurrencyDropdown } from "@/components/ui/currency-dropdown";
 import { BANKING_CURRENCIES } from "../constants";
 import type { BankAccountForm } from "../types";
 
@@ -70,13 +70,14 @@ export function BankAccountDialog({
             />
           </FormField>
           <FormField label="Currency">
-            <Dropdown
+            <CurrencyDropdown
               name="account-currency"
               label="Currency"
+              codes={BANKING_CURRENCIES}
+              codeOnly
               searchable={false}
               value={account.currency}
               onChange={(currency) => onChange({ ...account, currency })}
-              options={BANKING_CURRENCIES.map((value) => ({ value, label: value }))}
             />
           </FormField>
           <FormField label="Country code">

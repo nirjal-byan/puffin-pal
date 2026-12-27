@@ -12,8 +12,6 @@ export const EMPTY_PAYABLES_SUMMARY: PayablesSummary = {
   },
 };
 
-export const PAYABLE_CURRENCY_OPTIONS = ["USD", "EUR", "GBP", "CAD", "AUD", "NPR", "INR"].map(
-  (value) => ({ value, label: value }),
-);
+export const PAYABLE_CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD", "NPR", "INR"];
 
 export const PAYABLE_PAGE_SIZE = 10;

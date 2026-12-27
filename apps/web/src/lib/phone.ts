@@ -12,7 +12,6 @@ export const PHONE_COUNTRIES = getCountries()
     country,
     name: regionNames.of(country) ?? country,
     callingCode: getCountryCallingCode(country),
-    flag: String.fromCodePoint(...[...country].map((letter) => 127397 + letter.charCodeAt(0))),
   }))
   .sort((a, b) => a.name.localeCompare(b.name));
 

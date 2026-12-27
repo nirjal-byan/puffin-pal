@@ -30,6 +30,5 @@ test("invalid input is not submitted and each country has a flag", () => {
   for (const input of ["", "abc", "+999123456789", "12"]) {
     assert.equal(readPhoneInput(input, "US").normalized, "");
   }
-  assert.equal(PHONE_COUNTRIES.find((item) => item.country === "US").flag, "🇺🇸");
   assert.ok(PHONE_COUNTRIES.length > 200);
 });
