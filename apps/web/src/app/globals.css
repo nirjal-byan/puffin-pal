@@ -2343,8 +2343,16 @@ tr:hover td {
   display: none;
 }
 .currency-menu summary::after {
-  content: "⌄";
-  color: var(--muted);
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.currency-menu[open] summary::after {
+  transform: translateY(1px) rotate(225deg);
 }
 .currency-menu[open] summary,
 .currency-menu summary:hover {
