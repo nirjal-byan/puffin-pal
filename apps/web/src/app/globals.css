@@ -7678,3 +7678,35 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   font-size: 12px;
   font-weight: 600;
 }
+
+:root {
+  --icon-color: #18181b;
+}
+.workspace-layout[data-theme="dark"] {
+  --icon-color: #e4e4e7;
+}
+:is(
+  .nav-item svg,
+  .nav-section summary svg,
+  .account-action svg,
+  .icon-button svg,
+  .theme-switch svg,
+  .password-toggle svg,
+  .date-picker-icon,
+  .country-picker-search svg,
+  .registration-dropdown-trigger svg,
+  .phone-country-trigger svg,
+  .company-logo-preview svg,
+  .organization-icon,
+  .overview-icon,
+  .overview-arrow,
+  .empty-symbol,
+  .snackbar-icon,
+  .form-file-picker-icon,
+  .expense-upload-icon,
+  .payroll-feature-icon,
+  .workforce-form-icon,
+  .banking-account-icon
+) {
+  color: var(--icon-color) !important;
+}
