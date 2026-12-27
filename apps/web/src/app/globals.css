@@ -806,7 +806,6 @@ small {
   height: 28px;
   place-items: center;
   border-radius: 999px;
-  background: #e7f6ed;
   color: #23835e;
   font-size: 13px;
   font-weight: 750;
@@ -829,7 +828,6 @@ small {
   box-shadow: 0 16px 44px #0006;
 }
 .workspace-layout[data-theme="dark"] .snackbar-icon {
-  background: #294737;
   color: #9ee0bb;
 }
 @keyframes snackbar-in {
@@ -1168,7 +1166,6 @@ small {
 .organization-icon {
   width: 32px;
   height: 32px;
-  background: #edf4ff;
   border-radius: 7px;
   display: grid;
   place-items: center;
@@ -1437,7 +1434,6 @@ tr:hover td {
 .empty-symbol {
   display: grid;
   place-items: center;
-  background: #edf4ff;
   color: #0754d6;
   border-radius: 12px;
   width: 48px;
@@ -2008,8 +2004,6 @@ tr:hover td {
 .workspace-layout .organization-icon {
   width: 28px;
   height: 28px;
-  background: var(--sidebar-selected);
-  border: 0;
   color: var(--sidebar-accent);
 }
 .nav-section summary {
@@ -2181,7 +2175,6 @@ tr:hover td {
   min-height: 310px;
 }
 .workspace-layout .empty-symbol {
-  background: #f0f7f3;
   color: #689680;
   width: 42px;
   height: 42px;
@@ -2486,8 +2479,10 @@ tr:hover td {
   border-color: var(--border);
 }
 .workspace-layout[data-theme="dark"] .organization-icon,
-.workspace-layout[data-theme="dark"] .avatar,
 .workspace-layout[data-theme="dark"] .empty-symbol {
+  color: #b1d2bf;
+}
+.workspace-layout[data-theme="dark"] .avatar {
   background: #263e30;
   color: #b1d2bf;
   border-color: #364d3d;
@@ -4119,7 +4114,6 @@ tr:hover td {
   width: 34px;
   height: 34px;
   border-radius: 7px;
-  background: #eff9f4;
   color: #59816a;
 }
 .overview-arrow {
@@ -4148,7 +4142,6 @@ tr:hover td {
   font-size: 11px;
 }
 .workspace-layout[data-theme="dark"] .overview-icon {
-  background: #263e30;
   color: #b1d2bf;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -4736,9 +4729,7 @@ tr:hover td {
   place-items: center;
   width: 38px;
   height: 38px;
-  border: 1px solid #a7c6e633;
   border-radius: 10px;
-  background: #08152280;
   color: #c9e5ff;
 }
 .login-story-features strong {
@@ -5201,7 +5192,6 @@ tr:hover td {
   height: 36px;
   place-items: center;
   border-radius: 9px;
-  background: color-mix(in srgb, var(--brand-blue) 10%, transparent);
   color: var(--brand-blue);
   font-size: 16px;
 }
@@ -5446,7 +5436,6 @@ tr:hover td {
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: #edf6f1;
   color: #39785c;
   font-size: 19px;
 }
@@ -5484,7 +5473,6 @@ tr:hover td {
   border-color: #3a4b40;
 }
 .workspace-layout[data-theme="dark"] .expense-upload-icon {
-  background: #263e30;
   color: #9bc9ae;
 }
 body:has(.workspace-layout[data-theme="dark"]) .country-picker-panel {
@@ -5727,8 +5715,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
 .workspace-layout .organization-icon.has-image,
 .workspace-layout[data-theme="dark"] .organization-icon.has-image {
   overflow: hidden;
-  border-color: transparent;
-  background: transparent;
 }
 .company-logo-controls {
   min-width: 0;
@@ -6382,7 +6368,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   flex: 0 0 38px;
   place-items: center;
   border-radius: 10px;
-  background: #eaf4ef;
   color: #287957;
   font-size: 18px;
 }
@@ -6670,7 +6655,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   height: 38px;
   flex: 0 0 38px;
   border-radius: 10px;
-  background: #e7f1ff;
   color: var(--brand-blue);
   font-size: 17px;
   font-weight: 700;
@@ -6917,7 +6901,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
 }
 
 .workspace-layout[data-theme="dark"] .workforce-form-icon {
-  background: #233c30;
   color: #9bd8b7;
 }
 
@@ -7337,7 +7320,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   height: 38px;
   border-radius: 10px;
   color: #1559dc;
-  background: #eaf2ff;
 }
 .banking-account-card h3 {
   margin: 18px 0 5px;
