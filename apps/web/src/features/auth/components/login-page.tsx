@@ -7,7 +7,7 @@ import { LoginFields } from "./login-fields";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { apiRequest } from "@/lib/api";
 import { errorMessage } from "@/utils/error";
-import type { Session } from "@/types/auth";
+import type { OrganizationChoice, Session } from "@/types/auth";
 
 export default function LoginPage({
   initialSlug,
@@ -26,6 +26,7 @@ export default function LoginPage({
   const [busy, setBusy] = useState(false);
   const [logoBusy, setLogoBusy] = useState(false);
   const [error, setError] = useState("");
+  const [organizations, setOrganizations] = useState<OrganizationChoice["organizations"]>([]);
   const formAreaRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const previousHeight = useRef<number | null>(null);
@@ -79,6 +80,7 @@ export default function LoginPage({
     setSignup(next);
     setSignupStep(0);
     setError("");
+    setOrganizations([]);
   }
 
   function validateStep(form: HTMLFormElement) {
@@ -123,35 +125,42 @@ export default function LoginPage({
       return;
     }
     setBusy(true);
+    const organizationSlug = String(data.get("organizationSlug") ?? "")
+      .trim()
+      .toLowerCase();
     const credentials = {
-      organizationSlug: String(data.get("organizationSlug")).trim().toLowerCase(),
+      ...(organizationSlug ? { organizationSlug } : {}),
       email: String(data.get("email")).trim().toLowerCase(),
       password: String(data.get("password")),
     };
     try {
-      const session = await apiRequest<Session>(signup ? "/auth/signup" : "/auth/login", {
-        method: "POST",
-        body: signup
-          ? {
-              ...credentials,
-              organizationName: String(data.get("organizationName")),
-              ...(registrationDraft.logoUrl ? { logoUrl: registrationDraft.logoUrl } : {}),
-              fullName: [data.get("firstName"), data.get("middleName"), data.get("lastName")]
-                .map((part) => String(part ?? "").trim())
-                .filter(Boolean)
-                .join(" "),
-              firstName: String(data.get("firstName")).trim(),
-              middleName: String(data.get("middleName") ?? "").trim(),
-              lastName: String(data.get("lastName")).trim(),
-              phoneNumber: String(data.get("phoneNumber")),
-              companyWebsite: String(data.get("companyWebsite")).trim(),
-              employeeCount: String(data.get("employeeCount")),
-              currency: String(data.get("currency")),
-              confirmPassword: String(data.get("confirmPassword")),
-            }
-          : credentials,
-      });
-      onAuthenticated(session);
+      const result = await apiRequest<Session | OrganizationChoice>(
+        signup ? "/auth/signup" : "/auth/login",
+        {
+          method: "POST",
+          body: signup
+            ? {
+                ...credentials,
+                organizationName: String(data.get("organizationName")),
+                ...(registrationDraft.logoUrl ? { logoUrl: registrationDraft.logoUrl } : {}),
+                fullName: [data.get("firstName"), data.get("middleName"), data.get("lastName")]
+                  .map((part) => String(part ?? "").trim())
+                  .filter(Boolean)
+                  .join(" "),
+                firstName: String(data.get("firstName")).trim(),
+                middleName: String(data.get("middleName") ?? "").trim(),
+                lastName: String(data.get("lastName")).trim(),
+                phoneNumber: String(data.get("phoneNumber")),
+                companyWebsite: String(data.get("companyWebsite")).trim(),
+                employeeCount: String(data.get("employeeCount")),
+                currency: String(data.get("currency")),
+                confirmPassword: String(data.get("confirmPassword")),
+              }
+            : credentials,
+        },
+      );
+      if ("organizations" in result) setOrganizations(result.organizations);
+      else onAuthenticated(result);
     } catch (failure) {
       setError(errorMessage(failure));
     } finally {
@@ -213,7 +222,10 @@ export default function LoginPage({
                 }
               />
             ) : (
-              <LoginFields initialSlug={initialSlug} />
+              <LoginFields
+                organizations={organizations}
+                onCredentialsChange={() => setOrganizations([])}
+              />
             )}
             <div className={signup ? "registration-actions" : ""}>
               {signup && signupStep > 0 && (

@@ -4,7 +4,7 @@ export const UNEXPECTED = "Something went wrong on our end. Please try again in 
 
 export const FRIENDLY_MESSAGES: Record<string, string> = {
   "Invalid credentials":
-    "We couldn’t sign you in. Please check your organization slug, email address and password, then try again.",
+    "We couldn’t sign you in. Please check your email address and password, then try again.",
   "Bearer token required": SESSION_EXPIRED,
   "Invalid or expired token": SESSION_EXPIRED,
   "Invalid token claims": SESSION_EXPIRED,

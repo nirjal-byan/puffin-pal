@@ -16,8 +16,6 @@ const passwordInput = await readFile(
 );
 
 test("login fields retain browser validation and credential autocomplete contracts", () => {
-  assert.match(loginFields, /name="organizationSlug"[\s\S]*?required/);
-  assert.match(loginFields, /pattern="\[a-z0-9\]\+\(-\[a-z0-9\]\+\)\*"/);
   assert.match(loginFields, /name="email"[\s\S]*?type="email"[\s\S]*?required/);
   assert.match(loginFields, /autoComplete="username"/);
   assert.match(loginFields, /name="password"[\s\S]*?autoComplete="current-password"/);
@@ -25,9 +23,9 @@ test("login fields retain browser validation and credential autocomplete contrac
 
 test("authentication submits normalized credentials and hands off only successful sessions", () => {
   assert.match(loginPage, /signup \? "\/auth\/signup" : "\/auth\/login"/);
-  assert.match(loginPage, /organizationSlug:[\s\S]*?trim\(\)\.toLowerCase\(\)/);
+  assert.match(loginPage, /organizationSlug[\s\S]*?trim\(\)\.toLowerCase\(\)/);
   assert.match(loginPage, /email:[\s\S]*?trim\(\)\.toLowerCase\(\)/);
-  assert.match(loginPage, /onAuthenticated\(session\)/);
+  assert.match(loginPage, /onAuthenticated\(result\)/);
   assert.match(loginPage, /catch \(failure\)[\s\S]*?setError\(errorMessage\(failure\)\)/);
   assert.match(loginPage, /finally \{[\s\S]*?setBusy\(false\)/);
 });

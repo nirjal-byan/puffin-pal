@@ -1,23 +1,16 @@
+import { FormDropdown } from "@/components/ui/form-dropdown";
 import { PasswordInput } from "@/components/ui/password-input";
+import type { OrganizationChoice } from "@/types/auth";
 
-export function LoginFields({ initialSlug }: { initialSlug: string }) {
+export function LoginFields({
+  organizations,
+  onCredentialsChange,
+}: {
+  organizations: OrganizationChoice["organizations"];
+  onCredentialsChange: () => void;
+}) {
   return (
     <>
-      <label>
-        Organization slug
-        <input
-          name="organizationSlug"
-          required
-          defaultValue={initialSlug}
-          minLength={3}
-          maxLength={63}
-          pattern="[a-z0-9]+(-[a-z0-9]+)*"
-          placeholder="acme-studio"
-          autoCapitalize="none"
-          autoComplete="off"
-        />
-        <span className="field-hint">Use the slug you chose when creating your organization.</span>
-      </label>
       <label>
         Email address
         <input
@@ -27,6 +20,7 @@ export function LoginFields({ initialSlug }: { initialSlug: string }) {
           maxLength={254}
           placeholder="you@company.com"
           autoComplete="username"
+          onChange={onCredentialsChange}
         />
       </label>
       <label>
@@ -38,8 +32,27 @@ export function LoginFields({ initialSlug }: { initialSlug: string }) {
           maxLength={128}
           placeholder="Your password"
           autoComplete="current-password"
+          onChange={onCredentialsChange}
         />
       </label>
+      {organizations[0] && (
+        <label>
+          Organization
+          <FormDropdown
+            name="organizationSlug"
+            label="Organization"
+            defaultValue={organizations[0].slug}
+            options={organizations.map(({ name, slug }) => ({
+              value: slug,
+              label: name,
+              detail: slug,
+            }))}
+          />
+          <span className="field-hint">
+            This email belongs to more than one organization. Choose one to continue.
+          </span>
+        </label>
+      )}
     </>
   );
 }

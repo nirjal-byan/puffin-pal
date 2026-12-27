@@ -22,6 +22,10 @@ export interface Profile {
   permissions: Permission[];
 }
 
+export interface OrganizationChoice {
+  organizations: { name: string; slug: string }[];
+}
+
 export interface Session extends Profile {
   accessToken: string;
   tokenType: string;
