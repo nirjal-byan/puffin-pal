@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import "./helpers/hook-harness.mjs";
 import { canDownloadInvoicePdf } from "../src/features/invoices/schemas/invoice.schema.ts";
 import { downloadInvoicePdf } from "../src/features/invoices/api/invoices.ts";
 

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import "./helpers/hook-harness.mjs";
 let instance = 0;
 const load = () => import(`../src/lib/api.ts?test=${instance++}`);
 const session = (token) => ({

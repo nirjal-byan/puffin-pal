@@ -111,7 +111,6 @@ test("failed payroll calculation retries the saved draft with its latest version
     2,
   );
   assert.equal(named(h.render(), "CreatePayrollDialog"), undefined);
-  // A saved empty draft can reopen the existing employee selection dialog.
   named(h.render(), "PayrollRunDetails").props.onAction("calculate");
   h.render();
   await flushPromises();

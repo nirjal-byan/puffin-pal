@@ -8,7 +8,6 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import swc from "next/dist/build/swc/index.js";
 
-// Use the installed Next.js TypeScript/JSX compiler; no additional test dependency.
 const source = fileURLToPath(new URL("../src/", import.meta.url));
 registerHooks({
   resolve(specifier, context, nextResolve) {
