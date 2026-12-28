@@ -1,4 +1,4 @@
-.PHONY: build.packages database.seed install lint lint.fix prisma.format prisma.generate prisma.migrate.dev prisma.migrate.deploy prisma.reset run run.api run.web run.worker services.start services.stop typecheck dev services.up services.down db.generate db.sync db.plan db.migrate db.verify api.dev production.validate production.build production.start production.stop production.logs production.migrate production.migrations.verify production.health production.worker.restart production.rebuild
+.PHONY: build.packages database.seed install lint lint.fix prisma.format prisma.generate prisma.migrate.dev prisma.migrate.deploy prisma.reset run run.api run.web run.website run.worker services.start services.stop typecheck dev services.up services.down db.generate db.sync db.plan db.migrate db.verify api.dev production.validate production.build production.start production.stop production.logs production.migrate production.migrations.verify production.health production.worker.restart production.rebuild
 
 LOG = @node -e "console.log('\x1b[32m>>> ' + process.argv[1] + '\x1b[0m')"
 
@@ -62,6 +62,10 @@ run.api:
 run.web:
 	$(LOG) "Starting Web app"
 	pnpm run dev --filter @puffinpal/web
+
+run.website:
+	$(LOG) "Starting marketing website"
+	pnpm run dev --filter @puffinpal/website
 
 run.worker:
 	$(LOG) "Starting BullMQ background worker"
