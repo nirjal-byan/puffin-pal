@@ -36,7 +36,7 @@ export function RegistrationFields({
             />
           </label>
           <label>
-            Middle name <span className="optional">optional</span>
+            Middle name <span className="optional">Optional</span>
             <input
               name="middleName"
               value={draft.middleName}
