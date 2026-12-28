@@ -22,7 +22,6 @@ test("financial reports expose clear operational metrics and exports", () => {
     assert.match(source, new RegExp(label));
   assert.match(source, /Export CSV/);
   assert.match(source, /Export PDF/);
-  assert.match(source, /no currency conversion/i);
   assert.match(source, /Forecasts.*excluded/);
 });
 

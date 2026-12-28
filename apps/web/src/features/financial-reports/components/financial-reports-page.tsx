@@ -76,7 +76,6 @@ export default function FinancialReportsPage({
       <section className="panel report-filter-bar">
         <div>
           <strong>Reporting period</strong>
-          <small>Amounts in {currency} only, with no currency conversion.</small>
         </div>
         <div
           className="dashboard-presets report-presets"
