@@ -1,6 +1,15 @@
 export type WorkforceSettings = { timezone: string; unpaidLeaveDeductionsEnabled: boolean };
 export type WorkforceCalendarView = "month" | "week";
-export type WorkforceCalendarEvent = { label: string; kind: string };
+export type WorkforceEventKind = "shift" | "attendance" | "leave" | "holiday" | "overtime";
+export type WorkforceCalendarEvent = {
+  id: string;
+  kind: WorkforceEventKind;
+  date: string;
+  title: string;
+  subtitle: string;
+  start?: number;
+  end?: number;
+};
 export type WorkforceHolidayForm = {
   name: string;
   date: string;
@@ -27,7 +36,14 @@ export type WorkforceScheduleForm = {
 export interface WorkforceCalendarData {
   timezone: string;
   employees: Array<{ id: string; name: string }>;
-  attendance: Array<{ id: string; employeeId: string; workDate: string; status: string }>;
+  attendance: Array<{
+    id: string;
+    employeeId: string;
+    workDate: string;
+    status: string;
+    checkInAt?: string | null;
+    checkOutAt?: string | null;
+  }>;
   leave: Array<{
     id: string;
     employeeId: string;

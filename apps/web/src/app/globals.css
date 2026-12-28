@@ -6550,42 +6550,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   padding: 16px 18px;
   margin-bottom: 16px;
 }
-.workforce-calendar-filters {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-}
-.workforce-calendar-filters > .registration-dropdown-trigger {
-  width: 260px;
-}
-.workforce-calendar-filters .segmented-control {
-  display: inline-flex;
-  flex-shrink: 0;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--border) 24%, transparent);
-}
-.workforce-calendar-filters .segmented-control button {
-  min-height: 30px;
-  padding: 5px 11px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
-}
-.workforce-calendar-filters .segmented-control button.active {
-  background: #fff;
-  color: var(--foreground);
-  box-shadow: 0 1px 3px #142c1d1a;
-}
-.workspace-layout[data-theme="dark"] .workforce-calendar-filters .segmented-control button.active {
-  background: #26382e;
-}
 
 .workforce-toolbar h3,
 .workforce-toolbar p {
@@ -6968,127 +6932,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
     flex: 1;
   }
 }
-
-.workforce-calendar-panel {
-  overflow: hidden;
-}
-.workforce-calendar-layout {
-  display: grid;
-  gap: 16px;
-  align-items: stretch;
-}
-.workforce-calendar-layout.has-management {
-  grid-template-columns: minmax(0, 1fr) 310px;
-}
-.workforce-calendar-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 13px 16px;
-}
-.workforce-calendar-heading h3 {
-  margin: 0;
-  font-size: 15px;
-}
-.workforce-calendar-period span {
-  display: block;
-  margin-top: 2px;
-  color: var(--muted);
-  font-size: 11px;
-}
-.workforce-calendar-navigation {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.workforce-calendar-nav {
-  display: grid;
-  width: 32px;
-  height: 32px;
-  min-height: 32px;
-  padding: 0;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--foreground);
-  font-size: 20px;
-  line-height: 1;
-}
-.workforce-today {
-  min-height: 32px;
-  padding: 5px 10px;
-  font-size: 11px;
-}
-.workforce-calendar-weekdays,
-.workforce-calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-}
-.workforce-calendar-grid {
-  grid-auto-rows: 1fr;
-  height: clamp(420px, calc(100dvh - 500px), 465px);
-}
-.workforce-calendar-grid.is-week {
-  height: clamp(130px, calc(100dvh - 500px), 190px);
-}
-.workforce-calendar-weekdays {
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: color-mix(in srgb, var(--border) 20%, transparent);
-}
-.workforce-calendar-weekdays span {
-  padding: 7px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 650;
-  text-align: center;
-}
-.workforce-calendar-grid > article,
-.workforce-calendar-grid > span {
-  min-height: 0;
-  padding: 7px;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.workforce-calendar-grid > article:nth-child(7n) {
-  border-right: 0;
-}
-.workforce-calendar-grid article strong {
-  display: grid;
-  width: 24px;
-  height: 24px;
-  margin-bottom: 3px;
-  place-items: center;
-  border-radius: 999px;
-  font-size: 11px;
-}
-.workforce-calendar-grid article.is-today strong {
-  background: var(--brand-blue);
-  color: #fff;
-}
-.workforce-calendar-event {
-  display: block;
-  margin-top: 3px;
-  padding: 3px 5px;
-  overflow: hidden;
-  border-radius: 5px;
-  background: color-mix(in srgb, var(--brand-blue) 9%, transparent);
-  color: var(--foreground);
-  font-size: 10px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.workforce-calendar-event.holiday {
-  background: color-mix(in srgb, #b56a19 13%, transparent);
-}
-.workforce-calendar-event.leave {
-  background: color-mix(in srgb, #7d55c7 12%, transparent);
-}
-.workforce-calendar-event.overtime {
-  background: color-mix(in srgb, #23835e 12%, transparent);
-}
 .workforce-management-panel {
   overflow: hidden;
   height: 100%;
@@ -7191,7 +7034,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   font-size: 11px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .workforce-calendar-nav:hover,
   .workforce-management-list > button:hover,
   .workforce-management-item > button:first-child:hover {
     background: color-mix(in srgb, var(--border) 30%, transparent);
@@ -7202,9 +7044,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   }
 }
 @media (max-width: 1100px) {
-  .workforce-calendar-layout.has-management {
-    grid-template-columns: 1fr;
-  }
   .workforce-management-panel {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -7215,24 +7054,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   }
 }
 @media (max-width: 700px) {
-  .workforce-calendar-filters {
-    align-items: stretch;
-    flex-direction: column;
-  }
-  .workforce-calendar-filters > .registration-dropdown-trigger {
-    width: 100%;
-  }
-  .workforce-calendar-panel {
-    overflow-x: auto;
-  }
-  .workforce-calendar-weekdays,
-  .workforce-calendar-grid {
-    min-width: 700px;
-  }
-  .workforce-calendar-grid {
-    height: auto;
-    grid-auto-rows: minmax(78px, auto);
-  }
   .workforce-management-panel {
     grid-template-columns: 1fr;
   }
@@ -7689,4 +7510,327 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   .banking-account-icon
 ) {
   color: var(--icon-color) !important;
+}
+
+.wf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.wf-toolbar h3,
+.wf-toolbar p {
+  width: 100%;
+  margin: 0;
+}
+.wf-toolbar > div:first-child {
+  width: 100%;
+}
+.wf-toolbar p {
+  font-size: 12px;
+}
+.wf-tabs,
+.wf-group {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.wf-tabs button,
+.wf-group button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.wf-tabs button:last-child,
+.wf-group button:last-child {
+  border-right: 0;
+}
+.wf-tabs button.active,
+.wf-group button.active {
+  background: color-mix(in srgb, var(--border) 55%, transparent);
+  color: var(--foreground);
+}
+.wf-employee-filter {
+  width: 260px;
+  margin-left: auto;
+}
+.wf-calendar {
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.wf-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.wf-date-badge {
+  display: grid;
+  width: 46px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: center;
+}
+.wf-date-badge span {
+  padding: 2px;
+  background: color-mix(in srgb, var(--border) 40%, transparent);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+.wf-date-badge b {
+  padding: 2px;
+  font-size: 16px;
+}
+.wf-period h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.wf-period span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.wf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.wf-group button {
+  display: grid;
+  place-items: center;
+}
+.wf-icon-action,
+.wf-primary {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wf-icon-action {
+  width: 34px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--foreground);
+}
+.wf-primary {
+  padding: 0 14px;
+  border: 0;
+  background: var(--foreground);
+  color: var(--background);
+}
+.wf-week {
+  overflow-x: auto;
+}
+.wf-week > * {
+  min-width: 760px;
+}
+.wf-week-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 68px repeat(7, minmax(0, 1fr));
+}
+.wf-week-days,
+.wf-week-all-day {
+  overflow-y: hidden;
+  scrollbar-gutter: stable;
+  border-bottom: 1px solid var(--border);
+}
+.wf-week-days > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 4px;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+.wf-week-days b {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--foreground);
+}
+.wf-week-days .is-today b,
+.wf-month-day.is-today > button:first-child {
+  background: var(--foreground);
+  color: var(--background);
+}
+.wf-week-all-day > * {
+  min-height: 40px;
+  padding: 3px;
+  border-right: 1px solid var(--border);
+}
+.wf-week-all-day > span,
+.wf-week-hours span {
+  color: var(--muted);
+  font-size: 10px;
+  text-align: right;
+}
+.wf-week-all-day > span {
+  padding: 12px 8px;
+}
+.wf-week-scroll {
+  max-height: 560px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.wf-week-hours {
+  border-right: 1px solid var(--border);
+}
+.wf-week-hours span {
+  display: block;
+  padding: 4px 8px;
+}
+.wf-week-column {
+  position: relative;
+  border-right: 1px solid var(--border);
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), var(--border) 0);
+}
+.wf-now {
+  position: absolute;
+  right: 0;
+  left: 68px;
+  border-top: 1px dashed #d92d20;
+  pointer-events: none;
+}
+.wf-now span {
+  position: absolute;
+  right: calc(100% + 4px);
+  transform: translateY(-50%);
+  background: var(--background);
+  color: #d92d20;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.wf-event {
+  --tone: #2563eb;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+  margin-bottom: 3px;
+  padding: 5px 7px;
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tone) 8%, var(--background));
+  color: color-mix(in srgb, var(--tone) 75%, var(--foreground));
+  font-size: 11px;
+}
+.wf-event.attendance {
+  --tone: #059669;
+}
+.wf-event.leave {
+  --tone: #7c3aed;
+}
+.wf-event.holiday {
+  --tone: #d97706;
+}
+.wf-event.overtime {
+  --tone: #db2777;
+}
+.wf-event strong,
+.wf-event small {
+  overflow: hidden;
+  flex-shrink: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wf-event small {
+  font-size: 10px;
+}
+.wf-event-timed {
+  position: absolute;
+  margin: 0;
+}
+.wf-month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.wf-month-weekday {
+  padding: 9px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+.wf-month-day {
+  min-height: 112px;
+  padding: 5px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.wf-month-day > button {
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 11px;
+  cursor: pointer;
+}
+.wf-month-day > button:first-child {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 4px;
+  padding: 0;
+  place-items: center;
+  border-radius: 999px;
+}
+.wf-month-day > .wf-month-more {
+  color: var(--muted);
+}
+.workforce-management-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.workforce-management-group + .workforce-management-group {
+  border-top: 0;
+  border-left: 1px solid var(--border);
+}
+@media (max-width: 760px) {
+  .wf-employee-filter {
+    width: 100%;
+  }
+  .wf-actions {
+    margin-left: 0;
+  }
+  .wf-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .wf-month {
+    min-width: 700px;
+  }
+  .wf-calendar {
+    overflow-x: auto;
+  }
+  .workforce-management-panel {
+    grid-template-columns: 1fr;
+  }
+  .workforce-management-group + .workforce-management-group {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
 }

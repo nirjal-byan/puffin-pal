@@ -29,7 +29,7 @@ export default function WorkforcePage({
   onSaved: (message: string) => void;
 }) {
   const [month, setMonth] = useState(() => new Date());
-  const [view, setView] = useState<"month" | "week">("month");
+  const [view, setView] = useState<"month" | "week">("week");
   const [employeeFilter, setEmployeeFilter] = useState("");
   const [data, setData] = useState<CalendarData | null>(null);
   const [settings, setSettings] = useState<Settings | null>(null);
@@ -95,16 +95,6 @@ export default function WorkforcePage({
       active = false;
     };
   }, [api, range]);
-  const days = useMemo(() => {
-    const first = new Date(`${range.from}T00:00:00Z`);
-    const count = view === "week" ? 7 : new Date(`${range.to}T00:00:00Z`).getUTCDate();
-    return [
-      ...Array.from({ length: view === "month" ? first.getUTCDay() : 0 }, () => null),
-      ...Array.from({ length: count }, (_, index) =>
-        iso(new Date(first.getTime() + index * 86400000)),
-      ),
-    ];
-  }, [range, view]);
   async function saveHoliday() {
     try {
       const spansMultipleDays = Boolean(holiday.endDate && holiday.endDate !== holiday.date);
@@ -193,39 +183,6 @@ export default function WorkforcePage({
     setEditingScheduleId(row.id);
     setOpen("schedule");
   }
-  function events(date: string) {
-    if (!data) return [];
-    return [
-      ...data.holidays
-        .filter((row) => row.date.slice(0, 10) === date)
-        .map((row) => ({ label: row.name, kind: "holiday" })),
-      ...data.leave
-        .filter(
-          (row) =>
-            (!employeeFilter || row.employeeId === employeeFilter) &&
-            row.startDate.slice(0, 10) <= date &&
-            row.endDate.slice(0, 10) >= date,
-        )
-        .map((row) => ({
-          label: row.status === "APPROVED" ? "Approved leave" : "Pending leave",
-          kind: "leave",
-        })),
-      ...data.attendance
-        .filter(
-          (row) =>
-            (!employeeFilter || row.employeeId === employeeFilter) &&
-            row.workDate.slice(0, 10) === date,
-        )
-        .map((row) => ({ label: row.status.replaceAll("_", " "), kind: "attendance" })),
-      ...data.overtime
-        .filter(
-          (row) =>
-            (!employeeFilter || row.employeeId === employeeFilter) &&
-            row.workDate.slice(0, 10) === date,
-        )
-        .map(() => ({ label: "Approved overtime", kind: "overtime" })),
-    ].slice(0, 3);
-  }
   return (
     <>
       {error && (
@@ -234,11 +191,10 @@ export default function WorkforcePage({
         </p>
       )}
       <WorkforceCalendar
+        data={data}
         month={month}
         view={view}
         range={range}
-        days={days}
-        timezone={data?.timezone}
         employees={employees}
         employeeFilter={employeeFilter}
         canConfigure={canConfigure}
@@ -246,7 +202,7 @@ export default function WorkforcePage({
         onView={setView}
         onMonth={setMonth}
         onOpenSettings={() => setOpen("settings")}
-        eventsForDate={events}
+        onAddHoliday={canManage ? () => setOpen("holiday") : undefined}
         management={
           canManage && data ? (
             <WorkforceManagementPanel
