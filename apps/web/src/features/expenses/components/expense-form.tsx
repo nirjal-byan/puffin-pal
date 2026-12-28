@@ -73,11 +73,17 @@ export function ExpenseForm({
             />
           </label>
           <label>
-            Vendor <span className="optional">optional</span>
+            <span className="form-field-label">
+              <span>Vendor</span>
+              <small>Optional</small>
+            </span>
             <input name="vendor" maxLength={160} defaultValue={expense?.vendor ?? ""} />
           </label>
           <label>
-            Description <span className="optional">optional</span>
+            <span className="form-field-label">
+              <span>Description</span>
+              <small>Optional</small>
+            </span>
             <textarea
               name="description"
               maxLength={1000}
@@ -85,12 +91,18 @@ export function ExpenseForm({
             />
           </label>
           <label>
-            Notes <span className="optional">optional</span>
+            <span className="form-field-label">
+              <span>Notes</span>
+              <small>Optional</small>
+            </span>
             <textarea name="notes" maxLength={2000} defaultValue={expense?.notes ?? ""} />
           </label>
           <div className="expense-receipt-field">
             <span className="expense-field-label">
-              Receipt <span className="optional">optional</span>
+              <span className="form-field-label">
+                <span>Receipt</span>
+                <small>Optional</small>
+              </span>
             </span>
             <label className="expense-upload">
               <input
