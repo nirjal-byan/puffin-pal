@@ -509,7 +509,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.9rem;
-  margin: 0 0 1.25rem;
+  margin: 0;
 }
 .employee-profile dl div {
   padding: 0.8rem;
@@ -525,9 +525,11 @@
   margin: 0;
   font-weight: 600;
 }
-.salary-history {
-  border-top: 1px solid var(--border);
-  padding-top: 1rem;
+.salary-history .workforce-form-section-heading {
+  align-items: center;
+}
+.employee-terminate {
+  margin-right: auto;
 }
 .salary-history article {
   display: grid;
@@ -535,6 +537,10 @@
   gap: 0.2rem 1rem;
   padding: 0.75rem 0;
   border-top: 1px solid var(--border);
+}
+.salary-history article:first-of-type {
+  padding-top: 0;
+  border-top: 0;
 }
 .salary-history article span {
   text-align: right;
@@ -544,9 +550,14 @@
 }
 .salary-component {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
-  margin-bottom: 0.5rem;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.salary-component > .text-button {
+  grid-column: 1 / -1;
+  justify-self: end;
 }
 .department-list {
   display: grid;
@@ -4961,6 +4972,14 @@ tr:hover td {
   border-bottom: 1px solid var(--border);
   background: inherit;
 }
+.app-modal:has(.standard-form-modal) .app-modal-header {
+  border-radius: 13px 13px 0 0;
+}
+.app-modal:has(.standard-form-modal) .workforce-form-actions {
+  bottom: -18px;
+  margin-bottom: -18px;
+  border-radius: 0 0 13px 13px;
+}
 .app-modal-header h2 {
   font-size: 19px;
   letter-spacing: -0.4px;
@@ -6748,21 +6767,6 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   backdrop-filter: blur(10px);
 }
 
-.employee-form fieldset {
-  display: grid;
-  gap: 12px;
-  padding: 18px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #f9fbfd;
-}
-
-.employee-form fieldset legend {
-  padding: 0 7px;
-  font-size: 13px;
-  font-weight: 650;
-}
-
 .workforce-inline-note {
   margin-left: 8px;
   color: var(--warning-text, #a15c00);
@@ -6850,8 +6854,7 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   color: #9bd8b7;
 }
 
-.workspace-layout[data-theme="dark"] .workforce-form-section,
-.workspace-layout[data-theme="dark"] .employee-form fieldset {
+.workspace-layout[data-theme="dark"] .workforce-form-section {
   border-color: #34483c;
   background: #19261f;
 }

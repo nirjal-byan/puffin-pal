@@ -28,95 +28,122 @@ export function SalaryFormModal({
   return (
     <FormModal title="Add salary structure" badge="Confidential" onClose={onClose}>
       <form
-        className="employee-form"
+        className="employee-form workforce-form"
         onSubmit={(event) => {
           event.preventDefault();
           onSubmit();
         }}
       >
-        <div className="form-grid">
-          <label>
-            Compensation
-            <Dropdown
-              name="salary-compensation-type"
-              label="Compensation type"
-              searchable={false}
-              value={values.compensationType}
-              onChange={(compensationType) =>
-                onChange({
-                  ...values,
-                  compensationType: compensationType as SalaryFormValues["compensationType"],
-                })
-              }
-              options={[
-                { value: "FIXED_SALARY", label: "Fixed salary" },
-                { value: "HOURLY", label: "Hourly" },
-              ]}
-            />
-          </label>
-          <label>
-            Base amount ({currency})
-            <input
-              required
-              inputMode="decimal"
-              value={values.baseAmount}
-              onChange={(event) => onChange({ ...values, baseAmount: event.target.value })}
-            />
-          </label>
-          <label>
-            Pay frequency
-            <Dropdown
-              name="salary-pay-frequency"
-              label="Pay frequency"
-              searchable={false}
-              value={values.payFrequency}
-              onChange={(payFrequency) =>
-                onChange({
-                  ...values,
-                  payFrequency: payFrequency as SalaryFormValues["payFrequency"],
-                })
-              }
-              options={[
-                { value: "MONTHLY", label: "Monthly" },
-                { value: "BIWEEKLY", label: "Biweekly" },
-                { value: "WEEKLY", label: "Weekly" },
-              ]}
-            />
-          </label>
-          <label>
-            Effective from
-            <DatePicker
-              value={values.effectiveFrom}
-              onChange={(effectiveFrom) => onChange({ ...values, effectiveFrom })}
-              ariaLabel="Salary effective from date"
-            />
-          </label>
+        <section className="workforce-form-section">
+          <div className="workforce-form-section-heading">
+            <span>Compensation</span>
+            <small>Pay basis and frequency</small>
+          </div>
+          <div className="workforce-form-grid">
+            <label>
+              <span className="form-field-label">
+                <span>Compensation</span>
+              </span>
+              <Dropdown
+                name="salary-compensation-type"
+                label="Compensation type"
+                searchable={false}
+                value={values.compensationType}
+                onChange={(compensationType) =>
+                  onChange({
+                    ...values,
+                    compensationType: compensationType as SalaryFormValues["compensationType"],
+                  })
+                }
+                options={[
+                  { value: "FIXED_SALARY", label: "Fixed salary" },
+                  { value: "HOURLY", label: "Hourly" },
+                ]}
+              />
+            </label>
+            <label>
+              <span className="form-field-label">
+                <span>Base amount ({currency})</span>
+                <small>Required</small>
+              </span>
+              <input
+                required
+                inputMode="decimal"
+                value={values.baseAmount}
+                onChange={(event) => onChange({ ...values, baseAmount: event.target.value })}
+              />
+            </label>
+            <label>
+              <span className="form-field-label">
+                <span>Pay frequency</span>
+              </span>
+              <Dropdown
+                name="salary-pay-frequency"
+                label="Pay frequency"
+                searchable={false}
+                value={values.payFrequency}
+                onChange={(payFrequency) =>
+                  onChange({
+                    ...values,
+                    payFrequency: payFrequency as SalaryFormValues["payFrequency"],
+                  })
+                }
+                options={[
+                  { value: "MONTHLY", label: "Monthly" },
+                  { value: "BIWEEKLY", label: "Biweekly" },
+                  { value: "WEEKLY", label: "Weekly" },
+                ]}
+              />
+            </label>
+          </div>
+        </section>
+        <section className="workforce-form-section">
+          <div className="workforce-form-section-heading">
+            <span>Effective period</span>
+            <small>When this salary applies</small>
+          </div>
+          <div className="workforce-form-grid">
+            <label>
+              <span className="form-field-label">
+                <span>Effective from</span>
+                <small>Required</small>
+              </span>
+              <DatePicker
+                value={values.effectiveFrom}
+                onChange={(effectiveFrom) => onChange({ ...values, effectiveFrom })}
+                ariaLabel="Salary effective from date"
+              />
+            </label>
+            <label>
+              <span className="form-field-label">
+                <span>Effective to</span>
+                <small>Optional</small>
+              </span>
+              <DatePicker
+                value={values.effectiveTo}
+                onChange={(effectiveTo) => onChange({ ...values, effectiveTo })}
+                min={values.effectiveFrom || undefined}
+                ariaLabel="Salary effective to date"
+              />
+            </label>
+          </div>
           <label>
             <span className="form-field-label">
-              <span>Effective to</span>
+              <span>Notes</span>
               <small>Optional</small>
             </span>
-            <DatePicker
-              value={values.effectiveTo}
-              onChange={(effectiveTo) => onChange({ ...values, effectiveTo })}
-              min={values.effectiveFrom || undefined}
-              ariaLabel="Salary effective to date"
+            <textarea
+              rows={2}
+              value={values.notes}
+              onChange={(event) => onChange({ ...values, notes: event.target.value })}
             />
           </label>
-        </div>
-        <label>
-          <span className="form-field-label">
-            <span>Notes</span>
+        </section>
+        <section className="workforce-form-section">
+          <div className="workforce-form-section-heading">
+            <span>Allowances and deductions</span>
             <small>Optional</small>
-          </span>
-          <textarea
-            rows={2}
-            value={values.notes}
-            onChange={(event) => onChange({ ...values, notes: event.target.value })}
-          />
-        </label>
-        <fieldset>
-          <legend>Allowances and deductions</legend>
+          </div>
           {values.components.map((component, index) => (
             <div className="salary-component" key={index}>
               <input
@@ -124,6 +151,19 @@ export function SalaryFormModal({
                 placeholder="Component name"
                 value={component.name}
                 onChange={(event) => updateComponent(index, { name: event.target.value })}
+              />
+              <Dropdown
+                name={`salary-component-${index}-type`}
+                label={`Component ${index + 1} type`}
+                searchable={false}
+                value={component.type}
+                onChange={(type) =>
+                  updateComponent(index, { type: type as "EARNING" | "DEDUCTION" })
+                }
+                options={[
+                  { value: "EARNING", label: "Earning" },
+                  { value: "DEDUCTION", label: "Deduction" },
+                ]}
               />
               <Dropdown
                 name={`salary-component-${index}-statutory`}
@@ -146,19 +186,6 @@ export function SalaryFormModal({
                         { value: "POST_TAX_DEDUCTION", label: "Post-tax deduction" },
                       ]
                 }
-              />
-              <Dropdown
-                name={`salary-component-${index}-type`}
-                label={`Component ${index + 1} type`}
-                searchable={false}
-                value={component.type}
-                onChange={(type) =>
-                  updateComponent(index, { type: type as "EARNING" | "DEDUCTION" })
-                }
-                options={[
-                  { value: "EARNING", label: "Earning" },
-                  { value: "DEDUCTION", label: "Deduction" },
-                ]}
               />
               <input
                 required
@@ -196,8 +223,8 @@ export function SalaryFormModal({
           >
             + Component
           </button>
-        </fieldset>
-        <div className="modal-form-actions">
+        </section>
+        <div className="workforce-form-actions">
           <button type="button" className="button secondary" onClick={onClose}>
             Cancel
           </button>

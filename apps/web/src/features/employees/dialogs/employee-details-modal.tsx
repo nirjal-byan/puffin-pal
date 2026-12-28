@@ -1,4 +1,4 @@
-import { AppModal } from "@/components/ui/app-modal";
+import { FormModal } from "@/components/ui/form-modal";
 import type { Employee, SalaryStructure } from "../types/employee.types";
 
 export function EmployeeDetailsModal({
@@ -28,39 +28,40 @@ export function EmployeeDetailsModal({
       currency: salary.currency || currency,
     }).format(Number(salary.baseAmount));
   return (
-    <AppModal
+    <FormModal
       title={`${employee.firstName} ${employee.lastName}`}
       badge={employee.status.replaceAll("_", " ")}
       onClose={onClose}
     >
-      <div className="employee-profile">
-        <dl>
-          <div>
-            <dt>Employee code</dt>
-            <dd>{employee.employeeCode}</dd>
+      <div className="employee-profile workforce-form">
+        <section className="workforce-form-section">
+          <div className="workforce-form-section-heading">
+            <span>Employment details</span>
+            <small>Role and assignment</small>
           </div>
-          <div>
-            <dt>Role</dt>
-            <dd>{employee.jobTitle}</dd>
-          </div>
-          <div>
-            <dt>Department</dt>
-            <dd>{employee.department?.name ?? "—"}</dd>
-          </div>
-          <div>
-            <dt>Hire date</dt>
-            <dd>{new Date(employee.hireDate).toLocaleDateString()}</dd>
-          </div>
-        </dl>
-        {canManage && employee.status !== "TERMINATED" && (
-          <button className="button danger" onClick={onTerminate}>
-            Terminate employment
-          </button>
-        )}
+          <dl>
+            <div>
+              <dt>Employee code</dt>
+              <dd>{employee.employeeCode}</dd>
+            </div>
+            <div>
+              <dt>Role</dt>
+              <dd>{employee.jobTitle}</dd>
+            </div>
+            <div>
+              <dt>Department</dt>
+              <dd>{employee.department?.name ?? "—"}</dd>
+            </div>
+            <div>
+              <dt>Hire date</dt>
+              <dd>{new Date(employee.hireDate).toLocaleDateString()}</dd>
+            </div>
+          </dl>
+        </section>
         {canReadSalary && (
-          <section className="salary-history">
-            <div className="panel-heading">
-              <h3>Salary history</h3>
+          <section className="workforce-form-section salary-history">
+            <div className="workforce-form-section-heading">
+              <span>Salary history</span>
               {canManageSalary && (
                 <button className="button secondary compact" onClick={onAddSalary}>
                   + Salary
@@ -95,7 +96,17 @@ export function EmployeeDetailsModal({
             )}
           </section>
         )}
+        <div className="workforce-form-actions">
+          {canManage && employee.status !== "TERMINATED" && (
+            <button className="button danger employee-terminate" onClick={onTerminate}>
+              Terminate employment
+            </button>
+          )}
+          <button type="button" className="button secondary" onClick={onClose}>
+            Close
+          </button>
+        </div>
       </div>
-    </AppModal>
+    </FormModal>
   );
 }
