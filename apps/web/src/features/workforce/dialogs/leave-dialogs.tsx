@@ -110,7 +110,10 @@ export function LeaveRequestDialog({
             </label>
           </div>
           <label>
-            Reason <small>Optional</small>
+            <span className="form-field-label">
+              <span>Reason</span>
+              <small>Optional</small>
+            </span>
             <textarea
               rows={3}
               placeholder="Add a short reason for the request"

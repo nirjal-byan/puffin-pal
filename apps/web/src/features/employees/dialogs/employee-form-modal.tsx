@@ -100,7 +100,10 @@ export function EmployeeFormModal({
               />
             </label>
             <label>
-              Work email <small>Optional</small>
+              <span className="form-field-label">
+                <span>Work email</span>
+                <small>Optional</small>
+              </span>
               <input
                 type="email"
                 placeholder="name@company.com"
@@ -109,7 +112,10 @@ export function EmployeeFormModal({
               />
             </label>
             <label>
-              Phone <small>Optional</small>
+              <span className="form-field-label">
+                <span>Phone</span>
+                <small>Optional</small>
+              </span>
               <input
                 placeholder="Work phone number"
                 value={values.phoneNumber}

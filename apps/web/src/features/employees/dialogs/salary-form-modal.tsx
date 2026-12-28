@@ -92,7 +92,10 @@ export function SalaryFormModal({
             />
           </label>
           <label>
-            Effective to <small>optional</small>
+            <span className="form-field-label">
+              <span>Effective to</span>
+              <small>Optional</small>
+            </span>
             <DatePicker
               value={values.effectiveTo}
               onChange={(effectiveTo) => onChange({ ...values, effectiveTo })}
@@ -102,7 +105,10 @@ export function SalaryFormModal({
           </label>
         </div>
         <label>
-          Notes <small>optional</small>
+          <span className="form-field-label">
+            <span>Notes</span>
+            <small>Optional</small>
+          </span>
           <textarea
             rows={2}
             value={values.notes}

@@ -158,11 +158,17 @@ export function InvoicePaymentAction({
                   />
                 </label>
                 <label>
-                  Reference <span className="muted">Optional</span>
+                  <span className="form-field-label">
+                    <span>Reference</span>
+                    <small>Optional</small>
+                  </span>
                   <input name="reference" maxLength={120} />
                 </label>
                 <label className="invoice-field standard-form-grid-wide">
-                  Notes <span className="muted">Optional</span>
+                  <span className="form-field-label">
+                    <span>Notes</span>
+                    <small>Optional</small>
+                  </span>
                   <textarea name="notes" maxLength={2000} rows={3} />
                 </label>
               </fieldset>

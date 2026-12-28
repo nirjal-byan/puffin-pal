@@ -138,7 +138,10 @@ export function LeavePolicyDialog({
           </label>
         )}
         <label>
-          Expire carried leave after months <small>Optional</small>
+          <span className="form-field-label">
+            <span>Expire carried leave after months</span>
+            <small>Optional</small>
+          </span>
           <input
             type="number"
             min="1"

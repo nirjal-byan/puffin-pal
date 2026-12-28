@@ -119,7 +119,10 @@ export function WorkforceScheduleDialog({
           />
         </label>
         <label>
-          Effective to <small>Optional</small>
+          <span className="form-field-label">
+            <span>Effective to</span>
+            <small>Optional</small>
+          </span>
           <DatePicker
             value={schedule.effectiveTo}
             onChange={(effectiveTo) => onChange({ ...schedule, effectiveTo })}

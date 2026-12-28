@@ -171,7 +171,10 @@ export function OvertimeRequestDialog({
           </div>
           <div className="workforce-form-grid">
             <label>
-              Hourly rate <small>optional</small>
+              <span className="form-field-label">
+                <span>Hourly rate</span>
+                <small>Optional</small>
+              </span>
               <input
                 inputMode="decimal"
                 placeholder="Use salary rate"
@@ -180,7 +183,10 @@ export function OvertimeRequestDialog({
               />
             </label>
             <label>
-              Multiplier <small>optional</small>
+              <span className="form-field-label">
+                <span>Multiplier</span>
+                <small>Optional</small>
+              </span>
               <input
                 inputMode="decimal"
                 placeholder="For example, 1.5"

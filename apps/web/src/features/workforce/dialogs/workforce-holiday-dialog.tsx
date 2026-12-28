@@ -41,7 +41,10 @@ export function WorkforceHolidayDialog({
         </label>
         {!editing && (
           <label>
-            Ends on <small>Optional</small>
+            <span className="form-field-label">
+              <span>Ends on</span>
+              <small>Optional</small>
+            </span>
             <DatePicker
               value={holiday.endDate}
               min={holiday.date || undefined}
@@ -52,7 +55,10 @@ export function WorkforceHolidayDialog({
           </label>
         )}
         <label>
-          Partial-day duration <small>Optional</small>
+          <span className="form-field-label">
+            <span>Partial-day duration</span>
+            <small>Optional</small>
+          </span>
           <input
             type="number"
             min="1"
