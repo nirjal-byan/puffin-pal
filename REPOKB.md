@@ -2,6 +2,7 @@
 
 - `apps/api`: NestJS API, Prisma config, data contract, migrations, and seed entry point.
 - `apps/web`: Next.js frontend (`@puffinpal/web`).
+- `apps/website`: public landing page (`@puffinpal/website`, port 3002).
 - `packages/database`: shared PostgreSQL runtime and Temporal setup.
 - `packages/permissions`: shared role-to-permission policy.
 - `packages/ui`, `packages/eslint-config`, `packages/typescript-config`: shared tooling.

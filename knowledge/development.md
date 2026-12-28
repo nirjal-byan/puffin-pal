@@ -1,7 +1,7 @@
 # Development workflow
 
 The lowercase root `makefile` follows the workflow of the reference project.
-Run `make run.api` or `make run.web` to start one app, or `make run` for both.
+Run `make run.api`, `make run.web` or `make run.website` to start one app, or `make run` for all of them.
 `make build.packages` builds shared packages. `make lint`, `make lint.fix`, and
 `make typecheck` run workspace checks. The API uses TypeScript watch mode to preserve
 Nest decorator metadata. The API and shared database package use TypeScript 6 because the API ESLint parser
