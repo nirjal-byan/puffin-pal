@@ -64,7 +64,10 @@ export function EmployeeFormModal({
           </div>
           <div className="workforce-form-grid workforce-form-grid-3">
             <label>
-              Employee code <small>Required</small>
+              <span className="form-field-label">
+                <span>Employee code</span>
+                <small>Required</small>
+              </span>
               <input
                 required
                 placeholder="EMP-001"
@@ -73,7 +76,10 @@ export function EmployeeFormModal({
               />
             </label>
             <label>
-              Job title <small>Required</small>
+              <span className="form-field-label">
+                <span>Job title</span>
+                <small>Required</small>
+              </span>
               <input
                 required
                 placeholder="Product designer"
@@ -82,7 +88,10 @@ export function EmployeeFormModal({
               />
             </label>
             <label>
-              First name <small>Required</small>
+              <span className="form-field-label">
+                <span>First name</span>
+                <small>Required</small>
+              </span>
               <input
                 required
                 placeholder="First name"
@@ -91,7 +100,10 @@ export function EmployeeFormModal({
               />
             </label>
             <label>
-              Last name <small>Required</small>
+              <span className="form-field-label">
+                <span>Last name</span>
+                <small>Required</small>
+              </span>
               <input
                 required
                 placeholder="Last name"
@@ -102,7 +114,10 @@ export function EmployeeFormModal({
             <label>
               <span className="form-field-label">
                 <span>Work email</span>
-                <small>Optional</small>
+                <span className="form-field-label">
+                  <span> </span>
+                  <small>Optional</small>
+                </span>
               </span>
               <input
                 type="email"
@@ -114,7 +129,10 @@ export function EmployeeFormModal({
             <label>
               <span className="form-field-label">
                 <span>Phone</span>
-                <small>Optional</small>
+                <span className="form-field-label">
+                  <span> </span>
+                  <small>Optional</small>
+                </span>
               </span>
               <input
                 placeholder="Work phone number"
