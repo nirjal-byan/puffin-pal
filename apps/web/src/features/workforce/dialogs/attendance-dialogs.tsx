@@ -86,7 +86,10 @@ export function RecordAttendanceDialog({
             </label>
           </div>
           <label>
-            Notes <small>Optional context for this record</small>
+            <span className="form-field-label">
+              <span>Notes</span>
+              <small>Optional</small>
+            </span>
             <textarea
               rows={3}
               placeholder="Add context about this attendance record"
