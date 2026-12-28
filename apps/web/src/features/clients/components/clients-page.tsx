@@ -182,7 +182,10 @@ export default function ClientsPage({
                 />
               </label>
               <label>
-                Company <span className="optional">optional</span>
+                <span className="form-field-label">
+                  <span>Company</span>
+                  <small>Optional</small>
+                </span>
                 <input
                   name="companyName"
                   data-tour-suggestion="Northstar Demo Co."
@@ -192,7 +195,10 @@ export default function ClientsPage({
                 />
               </label>
               <label>
-                Tax ID <span className="optional">optional</span>
+                <span className="form-field-label">
+                  <span>Tax ID</span>
+                  <small>Optional</small>
+                </span>
                 <input
                   name="taxId"
                   data-tour-suggestion="DEMO-TAX-001"
