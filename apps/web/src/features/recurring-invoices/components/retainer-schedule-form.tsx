@@ -79,7 +79,10 @@ export function RetainerScheduleForm({
           </div>
           <div className="workforce-form-grid workforce-form-grid-3">
             <label>
-              Schedule name
+              <span className="form-field-label">
+                <span>Schedule name</span>
+                <small>Required</small>
+              </span>
               <input
                 required
                 maxLength={120}
@@ -87,10 +90,12 @@ export function RetainerScheduleForm({
                 value={form.name}
                 onChange={(event) => update("name", event.target.value)}
               />
-              <small>Required</small>
             </label>
             <label>
-              Client
+              <span className="form-field-label">
+                <span>Client</span>
+                <small>Required</small>
+              </span>
               <Dropdown
                 name="recurring-client"
                 label="Client"
@@ -99,7 +104,6 @@ export function RetainerScheduleForm({
                 onChange={(value) => update("clientId", value)}
                 options={clients.map((client) => ({ value: client.id, label: client.name }))}
               />
-              <small>Required</small>
             </label>
             <label>
               Billing frequency
@@ -124,14 +128,16 @@ export function RetainerScheduleForm({
               />
             </label>
             <label>
-              End date
+              <span className="form-field-label">
+                <span>End date</span>
+                <small>Optional</small>
+              </span>
               <DatePicker
                 value={form.endDate}
                 onChange={(value) => update("endDate", value)}
                 min={form.startDate || undefined}
                 ariaLabel="Recurring invoice end date"
               />
-              <small>Optional</small>
             </label>
             <label>
               Payment terms
@@ -146,14 +152,16 @@ export function RetainerScheduleForm({
             </label>
           </div>
           <label>
-            Description
+            <span className="form-field-label">
+              <span>Description</span>
+              <small>Optional</small>
+            </span>
             <textarea
               rows={2}
               placeholder="Optional note included with this recurring schedule"
               value={form.description}
               onChange={(event) => update("description", event.target.value)}
             />
-            <small>Optional</small>
           </label>
         </section>
         <fieldset className="recurring-items">
