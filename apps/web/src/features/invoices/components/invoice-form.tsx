@@ -180,7 +180,10 @@ export function InvoiceForm({
                 ))}
               </div>
               <label className="invoice-field">
-                Notes <span className="optional">optional</span>
+                <span className="form-field-label">
+                  <span>Notes</span>
+                  <small>Optional</small>
+                </span>
                 <textarea
                   value={draft.notes}
                   onChange={(event) => update({ notes: event.target.value })}
