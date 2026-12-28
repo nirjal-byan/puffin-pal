@@ -137,11 +137,6 @@ export function FinancialDashboard({
         </div>
       ) : summary ? (
         <>
-          <p className="muted">
-            {summary.range.from} – {summary.range.to} · {currency} only; no currency conversion.
-            Expenses use the organization currency. Other invoice, bill and payroll currencies are
-            excluded.
-          </p>
           <div
             className="dashboard-kpi-grid"
             aria-label="Financial summary"
