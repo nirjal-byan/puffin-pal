@@ -5126,6 +5126,7 @@ tr:hover td {
 }
 .form-field-label {
   display: flex;
+  width: 100%;
   min-height: 18px;
   align-items: baseline;
   justify-content: space-between;
@@ -5656,6 +5657,7 @@ body:has(.workspace-layout[data-theme="dark"]) .country-picker-option.highlighte
   font-weight: 550;
 }
 .company-logo-label .optional {
+  margin-left: auto;
   font-size: 10px;
 }
 .company-logo-upload {
