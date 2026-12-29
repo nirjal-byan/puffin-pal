@@ -57,13 +57,13 @@ const Footer: React.FC = () => {
         </div>
       </Container>
 
-      <div className="relative h-85 lg:h-150">
+      <div className="relative h-85 sm:aspect-12/5 sm:h-auto">
         <Image
           src="/images/footer-landscape.png"
           alt=""
           fill
           sizes="(min-width: 1024px) 100vw, 160vw"
-          className="object-cover object-right-bottom lg:object-bottom"
+          className="object-cover object-right-bottom sm:object-bottom"
         />
         <div className="absolute inset-x-0 top-0 h-25 bg-linear-to-b from-page to-transparent lg:h-35" />
       </div>
