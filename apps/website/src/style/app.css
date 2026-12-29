@@ -102,6 +102,24 @@
     }
   }
 
+  --animate-cruise: cruise 6s ease-in-out infinite;
+
+  @keyframes cruise {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+      transform: translate(-16px, -12px) rotate(-6deg);
+    }
+    50% {
+      transform: translate(0, -3px) rotate(0deg);
+    }
+    75% {
+      transform: translate(16px, -14px) rotate(6deg);
+    }
+  }
+
   --animate-float: float 5s ease-in-out infinite;
 
   @keyframes float {

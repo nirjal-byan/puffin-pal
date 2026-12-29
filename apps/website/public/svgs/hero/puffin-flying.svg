@@ -2,17 +2,22 @@
 <style>
 @media (prefers-reduced-motion: no-preference) {
 #near-wing, #far-wing, #payslip, #sparkles, #flight-trail { transform-box: fill-box; }
-#near-wing { transform-origin: 95% 90%; animation: flap-near 0.3s ease-in-out 6 alternate; }
-#far-wing { transform-origin: 5% 95%; animation: flap-far 0.3s ease-in-out 6 alternate; }
-#payslip { transform-origin: 10% 10%; animation: swing 0.45s ease-in-out 4 alternate; }
-#flight-trail { animation: appear 0.6s ease-out 1.3s both; }
-#sparkles { transform-origin: center; animation: pop 0.5s ease-out 1.6s both; }
+#near-wing { transform-origin: 95% 90%; animation: flap-near 0.3s ease-in-out 6 alternate, beat-near 3s ease-in-out 1.8s infinite; }
+#far-wing { transform-origin: 5% 95%; animation: flap-far 0.3s ease-in-out 6 alternate, beat-far 3s ease-in-out 1.8s infinite; }
+#payslip { transform-origin: 10% 10%; animation: swing 0.45s ease-in-out 4 alternate, sway 3s ease-in-out 1.8s infinite; }
+#flight-trail { animation: appear 0.6s ease-out 1.3s both, drift 2s ease-in-out 1.9s infinite; }
+#sparkles { transform-origin: center; animation: pop 0.5s ease-out 1.6s both, twinkle 1.5s ease-in-out 2.1s infinite; }
 }
 @keyframes flap-near { to { transform: rotate(-38deg); } }
 @keyframes flap-far { to { transform: rotate(38deg); } }
 @keyframes swing { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 @keyframes appear { from { opacity: 0; } }
 @keyframes pop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes beat-near { 0%, 60%, 80%, 100% { transform: rotate(0deg); } 70%, 90% { transform: rotate(-30deg); } }
+@keyframes beat-far { 0%, 60%, 80%, 100% { transform: rotate(0deg); } 70%, 90% { transform: rotate(30deg); } }
+@keyframes sway { 0%, 50%, 100% { transform: rotate(0deg); } 25% { transform: rotate(7deg); } 75% { transform: rotate(-7deg); } }
+@keyframes drift { 50% { opacity: 0.35; transform: translateX(-8px); } }
+@keyframes twinkle { 50% { opacity: 0.4; transform: scale(0.88); } }
 </style>
 <g id="Home &#194;&#183; Desktop">
 <g id="Hero">
