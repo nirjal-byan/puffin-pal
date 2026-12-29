@@ -23,7 +23,7 @@ const Footer: React.FC = () => {
                 <a
                   href={social.href}
                   aria-label={social.label}
-                  className="flex size-5 items-center justify-center transition motion-safe:hover:-translate-y-1 motion-safe:hover:scale-115"
+                  className="flex size-5 items-center justify-center"
                 >
                   <Image src={social.icon} alt="" width={social.width} height={social.height} />
                 </a>

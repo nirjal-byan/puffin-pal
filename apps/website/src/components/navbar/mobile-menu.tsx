@@ -18,7 +18,7 @@ const MobileMenu: React.FC = () => {
     <div className="md:hidden">
       <button
         type="button"
-        className="flex cursor-pointer transition motion-safe:hover:scale-110 motion-safe:active:scale-95"
+        className="flex cursor-pointer"
         aria-label={isOpen ? "Close menu" : "Open menu"}
         aria-expanded={isOpen}
         aria-controls="mobile-menu"
