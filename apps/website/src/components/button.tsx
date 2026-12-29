@@ -16,7 +16,8 @@ type IProps = {
 );
 
 const variantClasses: Record<Variant, string> = {
-  primary: "bg-primary text-text-inverse shadow-button hover:brightness-95",
+  primary:
+    "bg-primary text-text-inverse shadow-button hover:shadow-button-hover hover:brightness-95",
   secondary: "border border-border bg-surface text-text shadow-card hover:bg-subtle",
   dark: "bg-inverse text-text-inverse shadow-card hover:opacity-90",
 };
@@ -36,7 +37,7 @@ const Button: React.FC<IProps> = (props) => {
     ...rest
   } = props;
 
-  const classes = `inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-label-l whitespace-nowrap transition disabled:cursor-not-allowed disabled:opacity-50 ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const classes = `group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-label-l whitespace-nowrap transition duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
   const content = (
     <>
@@ -47,6 +48,7 @@ const Button: React.FC<IProps> = (props) => {
           alt=""
           width={18}
           height={18}
+          className="transition duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
         />
       )}
     </>
