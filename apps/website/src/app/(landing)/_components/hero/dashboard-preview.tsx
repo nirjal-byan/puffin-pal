@@ -6,7 +6,7 @@ import { ATTENTION_ITEMS, CASH_FLOW_BARS, DASHBOARD_NAV, HERO_STATS } from "@/co
 const DashboardPreview: React.FC = () => {
   return (
     <figure
-      aria-label="Example financial overview with demo data"
+      aria-label="Financial overview"
       className="hidden h-125 w-full text-left max-w-270 overflow-hidden rounded-xl border border-border-primary bg-surface shadow-float lg:flex"
     >
       <div className="flex w-54 shrink-0 flex-col gap-2 p-6">
@@ -28,10 +28,7 @@ const DashboardPreview: React.FC = () => {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col gap-4 p-6">
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-heading-m">Financial overview</p>
-          <Pill color="grape">Demo data</Pill>
-        </div>
+        <p className="text-heading-m">Financial overview</p>
 
         <div className="grid grid-cols-4 gap-3">
           {HERO_STATS.map((stat) => (

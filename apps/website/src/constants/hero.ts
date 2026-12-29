@@ -38,13 +38,13 @@ export const ATTENTION_ITEMS: { label: string; color: PillColor }[] = [
 export const HERO_CHIPS = [
   {
     title: "Invoice paid",
-    description: "$2,400 · demo",
+    description: "$2,400",
     icon: "/svgs/hero/chip-invoice.svg",
     position: "top-60 left-14 [animation-delay:0s]!",
   },
   {
     title: "Leave approved",
-    description: "2 days · demo",
+    description: "2 days",
     icon: "/svgs/hero/chip-leave.svg",
     position: "top-100 left-14 [animation-delay:-1.6s]!",
   },
