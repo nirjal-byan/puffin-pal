@@ -81,6 +81,14 @@
   --radius-lg: 1.25rem;
   --radius-xl: 1.75rem;
 
+  --animate-float: float 5s ease-in-out infinite;
+
+  @keyframes float {
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
   --animate-glow-left: glow-left 2.4s ease-in-out infinite alternate;
   --animate-glow-right: glow-right 3s ease-in-out infinite alternate;
   --animate-glow-middle: glow-middle 3.6s ease-in-out infinite alternate;

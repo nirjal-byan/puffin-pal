@@ -12,7 +12,7 @@ const Decorations: React.FC = () => {
           title={chip.title}
           description={chip.description}
           icon={chip.icon}
-          className={`pointer-events-auto absolute ${chip.position}`}
+          className={`pointer-events-auto absolute motion-safe:animate-float ${chip.position}`}
         />
       ))}
       {HERO_DOTS.map((dot) => (
@@ -22,15 +22,15 @@ const Decorations: React.FC = () => {
           alt=""
           width={dot.size}
           height={dot.size}
-          className={`absolute ${dot.position}`}
+          className={`absolute motion-safe:animate-float ${dot.position}`}
         />
       ))}
       <Image
-        src="/svgs/hero/mascot.svg"
+        src="/svgs/hero/puffin-mascot.svg"
         alt=""
         width={220}
         height={159}
-        className="pointer-events-auto absolute top-[465px] right-12.5 transition duration-300 motion-safe:hover:-translate-y-2 motion-safe:hover:rotate-3"
+        className="pointer-events-auto absolute top-[465px] right-12.5 transition [animation-delay:-2s]! motion-safe:animate-float duration-300 motion-safe:hover:-translate-y-2 motion-safe:hover:rotate-3"
       />
     </div>
   );

@@ -40,31 +40,47 @@ export const HERO_CHIPS = [
     title: "Invoice paid",
     description: "$2,400 · demo",
     icon: "/svgs/hero/chip-invoice.svg",
-    position: "top-60 left-14",
+    position: "top-60 left-14 [animation-delay:0s]!",
   },
   {
     title: "Leave approved",
     description: "2 days · demo",
     icon: "/svgs/hero/chip-leave.svg",
-    position: "top-100 left-14",
+    position: "top-100 left-14 [animation-delay:-1.6s]!",
   },
   {
     title: "Payroll finalized",
     description: "Payslips ready",
     icon: "/svgs/hero/chip-payroll.svg",
-    position: "top-60 right-14",
+    position: "top-60 right-14 [animation-delay:-3.1s]!",
   },
   {
     title: "Expense approved",
     description: "Shows in reports",
     icon: "/svgs/hero/chip-expense.svg",
-    position: "top-100 right-14",
+    position: "top-100 right-14 [animation-delay:-4.2s]!",
   },
 ];
 
 export const HERO_DOTS = [
-  { icon: "/svgs/hero/dot-coral.svg", size: 18, position: "top-[190px] left-[16%]" },
-  { icon: "/svgs/hero/dot-sun.svg", size: 28, position: "top-[150px] left-[82.6%]" },
-  { icon: "/svgs/hero/dot-mint.svg", size: 26, position: "top-[520px] left-[21.5%]" },
-  { icon: "/svgs/hero/dot-grape.svg", size: 16, position: "top-[530px] left-[77%]" },
+  {
+    icon: "/svgs/hero/dot-coral.svg",
+    size: 18,
+    position: "top-[190px] left-[16%] [animation-delay:-0.8s]!",
+  },
+  {
+    icon: "/svgs/hero/dot-sun.svg",
+    size: 28,
+    position: "top-[150px] left-[82.6%] [animation-delay:-2.4s]!",
+  },
+  {
+    icon: "/svgs/hero/dot-mint.svg",
+    size: 26,
+    position: "top-[520px] left-[21.5%] [animation-delay:-3.7s]!",
+  },
+  {
+    icon: "/svgs/hero/dot-grape.svg",
+    size: 16,
+    position: "top-[530px] left-[77%] [animation-delay:-1.2s]!",
+  },
 ];
