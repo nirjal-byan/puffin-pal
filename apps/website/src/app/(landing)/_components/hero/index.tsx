@@ -20,21 +20,21 @@ const Hero: React.FC = () => {
           Your money and <br className="sm:hidden" />
           your team, <br className="hidden sm:inline" />
           in <br className="sm:hidden" />
-          <span className="relative inline-block text-primary-text">
+          <span className="relative isolate inline-block text-primary-text">
             one happy workspace
             <Image
               src="/svgs/hero/underline-mobile.svg"
               alt=""
               width={336}
               height={16}
-              className="absolute top-[76%] left-0 h-4 w-full sm:hidden"
+              className="absolute -z-10 top-[76%] left-0 h-4 w-full sm:hidden"
             />
             <Image
               src="/svgs/hero/underline.svg"
               alt=""
               width={694}
               height={24}
-              className="absolute top-[82.5%] left-0 hidden h-[30%] w-full sm:block"
+              className="absolute -z-10 top-[82.5%] left-0 hidden h-[30%] w-full sm:block"
             />
           </span>
         </h1>
