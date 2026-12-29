@@ -16,8 +16,8 @@ const bricolage = Bricolage_Grotesque({
 
 export const metadata: Metadata = {
   title: {
-    default: "PuffinPal — Your money and your team, in one happy workspace",
-    template: "%s — PuffinPal",
+    default: "All-in-One Business Platform - Invoicing, Payroll & Leave | PuffinPal",
+    template: "%s | PuffinPal",
   },
   description: "Invoices, bills, payroll and leave, connected in one workspace.",
   icons: { icon: "/puffinpal-icon.svg" },
