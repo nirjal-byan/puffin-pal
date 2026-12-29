@@ -32,7 +32,7 @@ const Decorations: React.FC = () => {
           width={220}
           height={159}
           loading="eager"
-          className="[animation-delay:2.4s]! motion-safe:animate-float"
+          className="[animation-delay:1.8s]! motion-safe:animate-float"
         />
       </div>
     </div>
