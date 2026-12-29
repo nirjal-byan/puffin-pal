@@ -81,6 +81,27 @@
   --radius-lg: 1.25rem;
   --radius-xl: 1.75rem;
 
+  --animate-fly-in: fly-in 2.4s cubic-bezier(0.33, 0.6, 0.4, 1) both;
+
+  @keyframes fly-in {
+    0% {
+      opacity: 0;
+      transform: translate(-1100px, 140px) scale(0.6) rotate(-10deg);
+    }
+    10% {
+      opacity: 1;
+    }
+    45% {
+      transform: translate(-540px, -70px) scale(0.85) rotate(8deg);
+    }
+    80% {
+      transform: translate(16px, -18px) scale(1.04) rotate(-4deg);
+    }
+    100% {
+      transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+  }
+
   --animate-float: float 5s ease-in-out infinite;
 
   @keyframes float {
