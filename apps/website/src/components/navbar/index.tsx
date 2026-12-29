@@ -10,7 +10,7 @@ import MobileMenu from "./mobile-menu";
 
 const Navbar: React.FC = () => {
   return (
-    <header className="relative z-20 px-6 pt-4 md:pt-6">
+    <header className="absolute inset-x-0 top-0 z-20 px-6 pt-4 md:pt-6">
       <nav
         aria-label="Main"
         className="relative mx-auto flex max-w-270 items-center justify-between rounded-full border border-border bg-surface px-4 py-2 shadow-card md:py-3"
