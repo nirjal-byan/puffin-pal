@@ -81,6 +81,28 @@
   --radius-lg: 1.25rem;
   --radius-xl: 1.75rem;
 
+  --animate-glow-left: glow-left 2.4s ease-in-out infinite alternate;
+  --animate-glow-right: glow-right 3s ease-in-out infinite alternate;
+  --animate-glow-middle: glow-middle 3.6s ease-in-out infinite alternate;
+
+  @keyframes glow-left {
+    to {
+      transform: translate(20%, 35%) scale(1.25);
+    }
+  }
+
+  @keyframes glow-right {
+    to {
+      transform: translate(-35%, -20%) scale(1.2);
+    }
+  }
+
+  @keyframes glow-middle {
+    to {
+      transform: translate(60%, -10%) scale(1.15);
+    }
+  }
+
   --shadow-button: 0 8px 20px #0877ff4d;
   --shadow-button-hover: 0 12px 28px #0877ff66;
   --shadow-card: 0 1px 3px #0f17290a, 0 12px 32px #0f17290d;

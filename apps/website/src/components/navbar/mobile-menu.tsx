@@ -44,7 +44,9 @@ const MobileMenu: React.FC = () => {
           <Link href={APP_URL} className="text-label-l" onClick={close}>
             Log in
           </Link>
-          <Button href={APP_URL}>Get started</Button>
+          <Button href={APP_URL} variant="glow">
+            Get started
+          </Button>
         </div>
       )}
     </div>

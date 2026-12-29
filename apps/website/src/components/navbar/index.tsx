@@ -31,7 +31,9 @@ const Navbar: React.FC = () => {
           <Link href={APP_URL} className="text-label-m transition-colors hover:text-primary-text">
             Log in
           </Link>
-          <Button href={APP_URL}>Get started</Button>
+          <Button href={APP_URL} variant="glow">
+            Get started
+          </Button>
         </div>
 
         <MobileMenu />
