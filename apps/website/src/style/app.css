@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #ffffff;
+  --color-surface: #ffffff;
+  --color-subtle: #f1f4f9;
+  --color-inverse: #0e1525;
+
+  --color-primary: #0877ff;
+  --color-primary-soft: #dcebff;
+  --color-primary-text: #0756d6;
+  --color-navy: #07308e;
+
+  --color-text: #0e1525;
+  --color-text-secondary: #5b657a;
+  --color-text-muted: #8c95a8;
+  --color-text-inverse: #ffffff;
+
+  --color-border: #e3e8f0;
+  --color-border-primary: #b9dcff;
+
+  --color-sun: #ffc531;
+  --color-sun-soft: #fff1c7;
+  --color-sun-text: #8a5a00;
+  --color-coral: #ff6b57;
+  --color-coral-soft: #ffe3de;
+  --color-coral-text: #b8341f;
+  --color-mint: #1fcb8b;
+  --color-mint-soft: #d6f7e9;
+  --color-mint-text: #08704b;
+  --color-grape: #8b6cff;
+  --color-grape-soft: #eae4ff;
+  --color-grape-text: #4f33bd;
+
+  --text-display-xl: 4.5rem;
+  --text-display-xl--line-height: 5rem;
+  --text-display-xl--letter-spacing: -2px;
+  --text-display-xl--font-weight: 800;
+
+  --text-display-l: 3rem;
+  --text-display-l--line-height: 3.625rem;
+  --text-display-l--letter-spacing: -1.5px;
+  --text-display-l--font-weight: 800;
+
+  --text-heading-l: 2rem;
+  --text-heading-l--line-height: 2.5rem;
+  --text-heading-l--letter-spacing: -0.5px;
+  --text-heading-l--font-weight: 800;
+
+  --text-heading-m: 1.375rem;
+  --text-heading-m--line-height: 1.875rem;
+  --text-heading-m--font-weight: 800;
+
+  --text-heading-s: 1.125rem;
+  --text-heading-s--line-height: 1.625rem;
+  --text-heading-s--font-weight: 600;
+
+  --text-body-l: 1.125rem;
+  --text-body-l--line-height: 1.75rem;
+
+  --text-body-m: 1rem;
+  --text-body-m--line-height: 1.5rem;
+
+  --text-body-s: 0.875rem;
+  --text-body-s--line-height: 1.25rem;
+
+  --text-label-l: 1rem;
+  --text-label-l--line-height: 1.5rem;
+  --text-label-l--font-weight: 600;
+
+  --text-label-m: 0.875rem;
+  --text-label-m--line-height: 1.25rem;
+  --text-label-m--font-weight: 500;
+
+  --text-label-s: 0.75rem;
+  --text-label-s--line-height: 1rem;
+  --text-label-s--font-weight: 600;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+
+  --shadow-button: 0 8px 20px #0877ff4d;
+  --shadow-card: 0 1px 3px #0f17290a, 0 12px 32px #0f17290d;
+  --shadow-float: 0 18px 40px #0a1e5224;
+
+  --container-header: 45rem;
+  --container-nav: 70.5rem;
+  --container-page: 78rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-bricolage), sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-page);
+    color: var(--color-text);
+  }
+}

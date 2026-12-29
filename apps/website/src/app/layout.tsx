@@ -1,28 +1,34 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local";
-import "./globals.css";
+import { Bricolage_Grotesque } from "next/font/google";
 
-const siteFont = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-site",
+import type { Metadata } from "next";
+
+import "@/style/app.css";
+
+interface IProps {
+  children: React.ReactNode;
+}
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
   display: "swap",
+  variable: "--font-bricolage",
 });
 
 export const metadata: Metadata = {
-  title: "PuffinPal — Your business, in one workspace",
-  description:
-    "Invoices, bills, expenses, team records and payroll for small businesses, together in one workspace.",
+  title: {
+    default: "PuffinPal — Your money and your team, in one happy workspace",
+    template: "%s — PuffinPal",
+  },
+  description: "Invoices, bills, payroll and leave, connected in one workspace.",
   icons: { icon: "/puffinpal-icon.svg" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout(props: Readonly<IProps>) {
+  const { children } = props;
+
   return (
-    <html lang="en">
-      <body className={siteFont.variable}>{children}</body>
+    <html lang="en" className={bricolage.variable}>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }
