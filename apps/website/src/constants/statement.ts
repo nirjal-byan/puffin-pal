@@ -1,4 +1,4 @@
-import { Banknote, CircleCheck, Repeat, TrendingUp } from "lucide-react";
+import { Banknote, CircleCheck, Repeat } from "lucide-react";
 
 export const MONEY_TOPICS = [
   "Invoices",
@@ -50,12 +50,6 @@ export const HIDDEN_NOTES = [
     description: "Finalized pay reaches your reports.",
     icon: Banknote,
     collapsed: "w-47.25 opacity-45",
-  },
-  {
-    title: "Watch cash flow",
-    description: "Money in and out, in one view.",
-    icon: TrendingUp,
-    collapsed: "w-39.25 opacity-25",
   },
 ];
 
