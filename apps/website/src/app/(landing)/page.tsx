@@ -1,5 +1,10 @@
-import { Hero } from "./_components";
+import { Hero, Statement } from "./_components";
 
 export default function HomePage() {
-  return <Hero />;
+  return (
+    <>
+      <Hero />
+      <Statement />
+    </>
+  );
 }
