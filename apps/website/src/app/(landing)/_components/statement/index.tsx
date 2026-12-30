@@ -5,6 +5,7 @@ import { MONEY_TOPICS, PEOPLE_TOPICS } from "@/constants/statement";
 import JugglingPuffin from "./juggling-puffin";
 import StackedNote from "./stacked-note";
 import TopicList from "./topic-list";
+import TypedHeadline from "./typed-headline";
 
 const Statement: React.FC = () => {
   return (
@@ -27,15 +28,7 @@ const Statement: React.FC = () => {
         <TopicList topics={MONEY_TOPICS} side="left" />
         <TopicList topics={PEOPLE_TOPICS} side="right" />
         <JugglingPuffin />
-        <p className="max-w-230 text-center text-pretty text-heading-m lg:text-heading-l">
-          Small teams often invoice in one tool, track expenses in spreadsheets, run payroll
-          somewhere else and approve leave over email.{" "}
-          <span className="text-primary-text">PuffinPal</span> connects the dots,{" "}
-          <span className="text-text-muted">
-            so records are entered once, approvals are easy to trace and you can see cash coming in
-            and going out.
-          </span>
-        </p>
+        <TypedHeadline />
         <StackedNote />
       </div>
     </section>
