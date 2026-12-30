@@ -120,6 +120,14 @@
     }
   }
 
+  --animate-juggle: juggle 2.7s ease-in-out infinite;
+
+  @keyframes juggle {
+    50% {
+      transform: translateY(-14px) rotate(9deg);
+    }
+  }
+
   --animate-float: float 5s ease-in-out infinite;
 
   @keyframes float {
