@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="28.5" height="31.5" viewBox="0 0 28.5 31.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="coin-top">
+<path id="Vector" d="M15.75 30.75C22.3774 30.75 27.75 24.3701 27.75 16.5C27.75 8.62994 22.3774 2.25 15.75 2.25C9.12258 2.25 3.75 8.62994 3.75 16.5C3.75 24.3701 9.12258 30.75 15.75 30.75Z" fill="#F3A52B" stroke-width="1.5" stroke="#E59A22"/>
+<path id="Vector_2" d="M12.75 29.25C19.3774 29.25 24.75 22.8701 24.75 15C24.75 7.12994 19.3774 0.75 12.75 0.75C6.12258 0.75 0.75 7.12994 0.75 15C0.75 22.8701 6.12258 29.25 12.75 29.25Z" fill="#FFCE49" stroke-width="1.5" stroke="#E59A22"/>
+<path id="Vector_3" d="M20.25 15C20.25 20.3848 16.8921 24.75 12.75 24.75C8.60786 24.75 5.25 20.3848 5.25 15C5.25 9.61522 8.60786 5.25 12.75 5.25C16.8921 5.25 20.25 9.61522 20.25 15Z" stroke-width="1.5" stroke="#FFF0A6"/>
+<path id="Vector_4" d="M12.75 10.5V19.5" stroke-width="2.25" stroke-linecap="round" stroke="#E59A22"/>
+</g>
+</svg>
