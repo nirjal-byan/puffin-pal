@@ -1,21 +1,62 @@
+import { Banknote, CircleCheck, Repeat, TrendingUp } from "lucide-react";
+
 export const MONEY_TOPICS = [
-  { label: "Invoices", className: "opacity-20" },
-  { label: "Bills", className: "opacity-40" },
-  { label: "Expenses", className: "opacity-60" },
-  { label: "Payments", isActive: true },
-  { label: "Cash flow", className: "opacity-60" },
-  { label: "Reports", className: "opacity-40" },
-  { label: "Retainers", className: "opacity-20" },
+  "Invoices",
+  "Bills",
+  "Expenses",
+  "Payments",
+  "Cash flow",
+  "Reports",
+  "Retainers",
 ];
 
 export const PEOPLE_TOPICS = [
-  { label: "Employees", className: "opacity-20" },
-  { label: "Attendance", className: "opacity-40" },
-  { label: "Leave", className: "opacity-60" },
-  { label: "Payroll", isActive: true },
-  { label: "Overtime", className: "opacity-60" },
-  { label: "Payslips", className: "opacity-40" },
-  { label: "Roles", className: "opacity-20" },
+  "Employees",
+  "Attendance",
+  "Leave",
+  "Payroll",
+  "Overtime",
+  "Payslips",
+  "Roles",
+];
+
+export const HEADLINE_SEGMENTS = [
+  {
+    text: "Small teams often invoice in one tool, track expenses in spreadsheets, run payroll somewhere else and approve leave over email. ",
+  },
+  { text: "PuffinPal", className: "text-primary-text" },
+  { text: " connects the dots, " },
+  {
+    text: "so records are entered once, approvals are easy to trace and you can see cash coming in and going\u00a0out.",
+    className: "text-text-muted",
+  },
+];
+
+export const NOTE = {
+  title: "Enter it once",
+  description: "It shows up in your reports.",
+  icon: Repeat,
+};
+
+export const HIDDEN_NOTES = [
+  {
+    title: "Approve with a trail",
+    description: "Expenses and leave stay traceable.",
+    icon: CircleCheck,
+    collapsed: "w-55.25 opacity-80",
+  },
+  {
+    title: "Run payroll",
+    description: "Finalized pay reaches your reports.",
+    icon: Banknote,
+    collapsed: "w-47.25 opacity-45",
+  },
+  {
+    title: "Watch cash flow",
+    description: "Money in and out, in one view.",
+    icon: TrendingUp,
+    collapsed: "w-39.25 opacity-25",
+  },
 ];
 
 export const JUGGLED_ITEMS = [
