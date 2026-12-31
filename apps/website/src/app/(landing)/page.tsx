@@ -1,4 +1,4 @@
-import { Hero, Statement, WhyPuffinPal } from "./_components";
+import { Features, Hero, Statement, WhyPuffinPal } from "./_components";
 
 export default function HomePage() {
   return (
@@ -6,6 +6,7 @@ export default function HomePage() {
       <Hero />
       <Statement />
       <WhyPuffinPal />
+      <Features />
     </>
   );
 }
