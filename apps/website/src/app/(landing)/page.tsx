@@ -1,10 +1,11 @@
-import { Hero, Statement } from "./_components";
+import { Hero, Statement, WhyPuffinPal } from "./_components";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
       <Statement />
+      <WhyPuffinPal />
     </>
   );
 }
