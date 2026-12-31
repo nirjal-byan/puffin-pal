@@ -240,3 +240,9 @@
     #ffffff 95%
   );
 }
+
+@utility bg-soft-meadow {
+  background-image:
+    radial-gradient(46% 50% at 94% 50%, #b8f25a1c 0%, #b8f25a0e 50%, #b8f25a00 100%),
+    radial-gradient(46% 50% at 6% 50%, #1fcb8b1f 0%, #1fcb8b0f 50%, #1fcb8b00 100%);
+}
