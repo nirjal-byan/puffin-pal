@@ -1,27 +1,25 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
 
 interface IProps {
   children: React.ReactNode;
   className?: string;
 }
 
-const FOLD_RANGE = [0.35, 1];
+const FOLD_SCROLL = [0, 420];
 
 const FoldIn: React.FC<IProps> = (props) => {
   const { children, className = "" } = props;
 
-  const ref = useRef<HTMLDivElement>(null);
   const isReducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 20%"] });
+  const { scrollY } = useScroll();
 
-  const rotateX = useTransform(scrollYProgress, FOLD_RANGE, [42, 0]);
-  const scale = useTransform(scrollYProgress, FOLD_RANGE, [0.9, 1]);
+  const rotateX = useTransform(scrollY, FOLD_SCROLL, [40, 0]);
+  const scale = useTransform(scrollY, FOLD_SCROLL, [0.9, 1]);
 
   return (
-    <div ref={ref} className={className}>
+    <div className={className}>
       <motion.div
         className="flex w-full justify-center"
         style={
