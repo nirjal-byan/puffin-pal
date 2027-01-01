@@ -84,3 +84,5 @@ export const HERO_DOTS = [
     position: "top-[530px] left-[77%] [animation-delay:-1.2s]!",
   },
 ];
+
+export const DESKTOP_MENU_ITEMS = ["File", "Edit", "View", "Go", "Window", "Help"];
