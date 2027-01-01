@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-const FLOAT_SECONDS = 5;
+const FLOAT_SECONDS = 7;
 
 interface IProps {
   children: React.ReactNode;
@@ -27,18 +27,18 @@ const PopIn: React.FC<IProps> = (props) => {
       <motion.div
         className="h-full"
         variants={{
-          hidden: { opacity: 0, scale: 0.7, y: 64 },
+          hidden: { opacity: 0, scale: 0.95, y: 24 },
           shown: {
             opacity: 1,
             scale: 1,
             y: 0,
-            transition: { type: "spring", stiffness: 240, damping: 17, delay },
+            transition: { type: "spring", stiffness: 140, damping: 22, delay },
           },
         }}
       >
         <motion.div
           className="h-full"
-          animate={isCard ? { y: [0, -10, 0] } : undefined}
+          animate={isCard ? { y: [0, -4, 0] } : undefined}
           transition={{
             duration: FLOAT_SECONDS,
             ease: "easeInOut",
@@ -48,8 +48,8 @@ const PopIn: React.FC<IProps> = (props) => {
         >
           <motion.div
             className="h-full"
-            whileHover={isCard ? { scale: 1.04 } : undefined}
-            transition={{ type: "spring", stiffness: 320, damping: 18 }}
+            whileHover={isCard ? { scale: 1.015 } : undefined}
+            transition={{ type: "spring", stiffness: 260, damping: 28 }}
           >
             {children}
           </motion.div>

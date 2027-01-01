@@ -15,8 +15,8 @@ const FoldIn: React.FC<IProps> = (props) => {
   const isReducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
 
-  const rotateX = useTransform(scrollY, FOLD_SCROLL, [40, 0]);
-  const scale = useTransform(scrollY, FOLD_SCROLL, [0.9, 1]);
+  const rotateX = useTransform(scrollY, FOLD_SCROLL, [18, 0]);
+  const scale = useTransform(scrollY, FOLD_SCROLL, [0.96, 1]);
 
   return (
     <div className={className}>
