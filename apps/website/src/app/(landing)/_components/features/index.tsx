@@ -1,4 +1,4 @@
-import { Container, SectionHeader } from "@/components";
+import { Container, PopIn, SectionHeader } from "@/components";
 
 import FeatureCard from "./feature-card";
 import { FEATURES } from "./features-list";
@@ -13,10 +13,12 @@ const Features: React.FC = () => {
           className="max-w-250!"
         />
         <div className="grid gap-8 md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-y-12">
-          {FEATURES.map(({ Illustration, ...feature }) => (
-            <FeatureCard key={feature.area} {...feature}>
-              <Illustration />
-            </FeatureCard>
+          {FEATURES.map(({ Illustration, ...feature }, index) => (
+            <PopIn key={feature.area} delay={(index % 3) * 0.12} isFloating>
+              <FeatureCard {...feature}>
+                <Illustration />
+              </FeatureCard>
+            </PopIn>
           ))}
         </div>
       </Container>

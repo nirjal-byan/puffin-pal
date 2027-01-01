@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { Container, SectionHeader } from "@/components";
+import { Container, PopIn, SectionHeader } from "@/components";
 import { SCATTERED_ITEMS, WORKSPACE_ITEMS } from "@/constants/why-puffinpal";
 
 import ComparisonCard from "./comparison-card";
@@ -38,19 +38,23 @@ const WhyPuffinPal: React.FC = () => {
             description="What changes when the work lives in one place."
           />
           <div className="grid gap-6 lg:grid-cols-2">
-            <ComparisonCard
-              title="Scattered tools"
-              items={SCATTERED_ITEMS}
-              icon="/svgs/why/minus.svg"
-              className="border-border bg-[linear-gradient(150deg,#ffffff_8%,#fcfdff_46%,#ecf2ff_92%)]"
-            />
-            <ComparisonCard
-              title="One PuffinPal workspace"
-              items={WORKSPACE_ITEMS}
-              icon="/svgs/why/check.svg"
-              logo="/svgs/puffin.svg"
-              className="border-border-primary bg-linear-to-b from-[#e6f1ff] to-white to-75%"
-            />
+            <PopIn isFloating>
+              <ComparisonCard
+                title="Scattered tools"
+                items={SCATTERED_ITEMS}
+                icon="/svgs/why/minus.svg"
+                className="border-border bg-[linear-gradient(150deg,#ffffff_8%,#fcfdff_46%,#ecf2ff_92%)]"
+              />
+            </PopIn>
+            <PopIn delay={0.15} isFloating>
+              <ComparisonCard
+                title="One PuffinPal workspace"
+                items={WORKSPACE_ITEMS}
+                icon="/svgs/why/check.svg"
+                logo="/svgs/puffin.svg"
+                className="border-border-primary bg-linear-to-b from-[#e6f1ff] to-white to-75%"
+              />
+            </PopIn>
           </div>
         </Container>
       </div>
