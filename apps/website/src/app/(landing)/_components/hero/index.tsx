@@ -6,6 +6,7 @@ import { APP_URL } from "@/config/app";
 import CompactPreview from "./compact-preview";
 import DashboardPreview from "./dashboard-preview";
 import Decorations from "./decorations";
+import FoldIn from "./fold-in";
 
 const Hero: React.FC = () => {
   return (
@@ -53,10 +54,10 @@ const Hero: React.FC = () => {
           </Button>
         </div>
 
-        <div className="flex w-full justify-center pt-8 md:pt-14">
+        <FoldIn className="w-full pt-8 md:pt-14">
           <CompactPreview />
           <DashboardPreview />
-        </div>
+        </FoldIn>
       </Container>
 
       <div
