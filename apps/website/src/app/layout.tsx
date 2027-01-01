@@ -1,5 +1,7 @@
 import { Bricolage_Grotesque } from "next/font/google";
 
+import { MotionProvider } from "@/components";
+
 import type { Metadata } from "next";
 
 import "@/style/app.css";
@@ -28,7 +30,9 @@ export default function RootLayout(props: Readonly<IProps>) {
 
   return (
     <html lang="en" className={bricolage.variable}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }
