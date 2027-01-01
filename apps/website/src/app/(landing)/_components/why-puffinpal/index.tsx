@@ -38,7 +38,7 @@ const WhyPuffinPal: React.FC = () => {
             description="What changes when the work lives in one place."
           />
           <div className="grid gap-6 lg:grid-cols-2">
-            <PopIn isFloating>
+            <PopIn isCard>
               <ComparisonCard
                 title="Scattered tools"
                 items={SCATTERED_ITEMS}
@@ -46,7 +46,7 @@ const WhyPuffinPal: React.FC = () => {
                 className="border-border bg-[linear-gradient(150deg,#ffffff_8%,#fcfdff_46%,#ecf2ff_92%)]"
               />
             </PopIn>
-            <PopIn delay={0.15} isFloating>
+            <PopIn delay={0.15} isCard>
               <ComparisonCard
                 title="One PuffinPal workspace"
                 items={WORKSPACE_ITEMS}

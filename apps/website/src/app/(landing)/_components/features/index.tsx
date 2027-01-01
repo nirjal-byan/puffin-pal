@@ -14,7 +14,7 @@ const Features: React.FC = () => {
         />
         <div className="grid gap-8 md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-y-12">
           {FEATURES.map(({ Illustration, ...feature }, index) => (
-            <PopIn key={feature.area} delay={(index % 3) * 0.12} isFloating>
+            <PopIn key={feature.area} delay={(index % 3) * 0.12} isCard>
               <FeatureCard {...feature}>
                 <Illustration />
               </FeatureCard>

@@ -12,7 +12,9 @@ const ComparisonCard: React.FC<IProps> = (props) => {
   const { title, items, icon, logo, className = "" } = props;
 
   return (
-    <div className={`flex h-full flex-col gap-2 rounded-3xl border p-8 shadow-card ${className}`}>
+    <div
+      className={`flex h-full flex-col gap-2 rounded-3xl border p-8 shadow-card transition-shadow duration-300 hover:shadow-float ${className}`}
+    >
       <div className="flex min-h-10 items-center gap-3">
         {logo && (
           <div className="size-10 shrink-0">

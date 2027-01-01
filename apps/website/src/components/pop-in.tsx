@@ -9,11 +9,11 @@ interface IProps {
   as?: "div" | "li";
   className?: string;
   delay?: number;
-  isFloating?: boolean;
+  isCard?: boolean;
 }
 
 const PopIn: React.FC<IProps> = (props) => {
-  const { children, as = "div", className = "", delay = 0, isFloating = false } = props;
+  const { children, as = "div", className = "", delay = 0, isCard = false } = props;
 
   const Wrapper = motion[as];
 
@@ -38,7 +38,7 @@ const PopIn: React.FC<IProps> = (props) => {
       >
         <motion.div
           className="h-full"
-          animate={isFloating ? { y: [0, -10, 0] } : undefined}
+          animate={isCard ? { y: [0, -10, 0] } : undefined}
           transition={{
             duration: FLOAT_SECONDS,
             ease: "easeInOut",
@@ -46,7 +46,13 @@ const PopIn: React.FC<IProps> = (props) => {
             delay: delay * 6,
           }}
         >
-          {children}
+          <motion.div
+            className="h-full"
+            whileHover={isCard ? { scale: 1.04 } : undefined}
+            transition={{ type: "spring", stiffness: 320, damping: 18 }}
+          >
+            {children}
+          </motion.div>
         </motion.div>
       </motion.div>
     </Wrapper>

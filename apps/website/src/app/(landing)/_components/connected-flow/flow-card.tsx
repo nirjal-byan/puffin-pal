@@ -15,9 +15,9 @@ const FlowCard: React.FC<IProps> = (props) => {
     props;
 
   return (
-    <PopIn as="li" className={placementClassName} delay={delay} isFloating>
+    <PopIn as="li" className={placementClassName} delay={delay} isCard>
       <div
-        className={`flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-linear-to-b via-55% to-white shadow-card ${className}`}
+        className={`flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-linear-to-b via-55% to-white shadow-card transition-shadow duration-300 hover:shadow-float ${className}`}
       >
         <div aria-hidden="true" className={`relative mx-auto w-77.5 shrink-0 ${visualClassName}`}>
           {children}
