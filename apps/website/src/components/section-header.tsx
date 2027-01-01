@@ -9,7 +9,7 @@ const SectionHeader: React.FC<IProps> = (props) => {
 
   return (
     <div
-      className={`mx-auto flex max-w-header flex-col items-center gap-4 text-center ${className}`}
+      className={`scroll-rise mx-auto flex max-w-header flex-col items-center gap-4 text-center ${className}`}
     >
       <h2 className="text-heading-l lg:text-display-l">{title}</h2>
       {description && (
