@@ -16,7 +16,7 @@ const FinanceIllustration: React.FC = () => {
             </div>
           ))}
         </div>
-        <p className="text-body-s text-text-secondary">Inflows and outflows · demo data</p>
+        <p className="text-body-s text-text-secondary">Inflows and outflows</p>
       </IllustrationPanel>
     </IllustrationFrame>
   );

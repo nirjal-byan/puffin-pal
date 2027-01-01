@@ -12,7 +12,7 @@ const SalesIllustration: React.FC = () => {
           <Pill color="sun">Partially paid</Pill>
         </div>
         <p className="text-heading-l">$2,400.00</p>
-        <p className="text-body-s text-text-secondary">Northwind Studio · demo data</p>
+        <p className="text-body-s text-text-secondary">Northwind Studio</p>
         <div className="w-full rounded-full bg-subtle">
           <div className="h-2 w-[55%] rounded-full bg-primary" />
         </div>
