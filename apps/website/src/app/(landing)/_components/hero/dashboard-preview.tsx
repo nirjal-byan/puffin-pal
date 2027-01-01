@@ -7,9 +7,9 @@ const DashboardPreview: React.FC = () => {
   return (
     <figure
       aria-label="Financial overview"
-      className="flex h-130 w-full overflow-hidden rounded-sm bg-surface text-left"
+      className="flex h-118 w-full overflow-hidden bg-surface"
     >
-      <div className="flex w-48 shrink-0 flex-col gap-2 p-5">
+      <div className="flex w-48 shrink-0 flex-col gap-2 border-r border-border p-4">
         <div className="flex items-center gap-2">
           <span className="relative block size-11">
             <Image src="/svgs/puffin.svg" alt="" width={43} height={41} />
@@ -27,7 +27,7 @@ const DashboardPreview: React.FC = () => {
         ))}
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-4 p-6">
+      <div className="flex min-w-0 flex-1 flex-col gap-3 p-4">
         <p className="text-heading-m">Financial overview</p>
 
         <div className="grid grid-cols-4 gap-3">

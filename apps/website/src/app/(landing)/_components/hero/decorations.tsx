@@ -25,7 +25,7 @@ const Decorations: React.FC = () => {
           className={`absolute motion-safe:animate-float ${dot.position}`}
         />
       ))}
-      <div className="absolute top-[465px] right-12.5 motion-safe:animate-fly-in">
+      <div className="absolute top-[445px] right-12.5 motion-safe:animate-fly-in">
         <Image
           src="/svgs/hero/puffin-flying.svg"
           alt=""
