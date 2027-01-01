@@ -11,7 +11,7 @@ const FlowCard: React.FC<IProps> = (props) => {
 
   return (
     <li
-      className={`flex flex-col overflow-hidden rounded-3xl border border-border bg-linear-to-b via-55% to-white shadow-card ${className}`}
+      className={`scroll-fall flex flex-col overflow-hidden rounded-3xl border border-border bg-linear-to-b via-55% to-white shadow-card ${className}`}
     >
       <div aria-hidden="true" className={`relative mx-auto w-77.5 shrink-0 ${visualClassName}`}>
         {children}

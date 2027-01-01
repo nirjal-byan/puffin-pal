@@ -8,7 +8,7 @@ import FloatingDocuments from "./floating-documents";
 
 const WhyPuffinPal: React.FC = () => {
   return (
-    <section className="relative isolate overflow-hidden">
+    <section className="relative isolate overflow-clip">
       <div className="relative mx-auto max-w-360 py-16 lg:py-24">
         <Image
           src="/svgs/why/glow-left.svg"
