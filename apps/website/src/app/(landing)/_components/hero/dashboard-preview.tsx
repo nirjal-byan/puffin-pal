@@ -7,9 +7,9 @@ const DashboardPreview: React.FC = () => {
   return (
     <figure
       aria-label="Financial overview"
-      className="hidden h-125 w-full text-left max-w-270 overflow-hidden rounded-xl border border-border-primary bg-surface shadow-float lg:flex"
+      className="flex h-130 w-full overflow-hidden rounded-sm bg-surface text-left"
     >
-      <div className="flex w-54 shrink-0 flex-col gap-2 p-6">
+      <div className="flex w-48 shrink-0 flex-col gap-2 p-5">
         <div className="flex items-center gap-2">
           <span className="relative block size-11">
             <Image src="/svgs/puffin.svg" alt="" width={43} height={41} />
@@ -32,14 +32,23 @@ const DashboardPreview: React.FC = () => {
 
         <div className="grid grid-cols-4 gap-3">
           {HERO_STATS.map((stat) => (
-            <StatCard key={stat.label} label={stat.label} value={stat.value} />
+            <StatCard
+              key={stat.label}
+              label={
+                <>
+                  <span className="xl:hidden">{stat.shortLabel}</span>
+                  <span className="hidden xl:inline">{stat.label}</span>
+                </>
+              }
+              value={stat.value}
+            />
           ))}
         </div>
 
         <div className="flex items-start gap-3">
           <div className="flex min-w-0 flex-1 flex-col gap-4 rounded-md border border-border p-4">
             <p className="text-label-l">Inflows and outflows</p>
-            <div className="flex items-end justify-between gap-4">
+            <div className="flex items-end justify-between gap-1">
               {CASH_FLOW_BARS.map((bar) => (
                 <div key={bar.period} className="flex items-end gap-1">
                   <span className="w-4 rounded-sm bg-mint" style={{ height: bar.inflow }} />
@@ -49,7 +58,7 @@ const DashboardPreview: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex w-65 shrink-0 flex-col items-start gap-3 rounded-md border border-border p-4">
+          <div className="flex w-52 shrink-0 xl:w-65 flex-col items-start gap-3 rounded-md border border-border p-4">
             <p className="text-label-l">Needs attention</p>
             {ATTENTION_ITEMS.map((item) => (
               <Pill key={item.label} color={item.color}>

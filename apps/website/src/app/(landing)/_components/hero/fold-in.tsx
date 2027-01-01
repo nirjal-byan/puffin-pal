@@ -19,7 +19,7 @@ const FoldIn: React.FC<IProps> = (props) => {
   const scale = useTransform(scrollY, FOLD_SCROLL, [0.9, 1]);
 
   return (
-    <div className={className}>
+    <div className={`relative ${className}`}>
       <motion.div
         className="flex w-full justify-center"
         style={
