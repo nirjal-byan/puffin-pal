@@ -1,21 +1,30 @@
-import { PopIn } from "@/components";
+import PopIn from "./pop-in";
 
 interface IProps {
   title: string;
   description: string;
   visualClassName: string;
   className: string;
-  placementClassName: string;
-  delay: number;
   children: React.ReactNode;
+  as?: "div" | "li";
+  placementClassName?: string;
+  delay?: number;
 }
 
-const FlowCard: React.FC<IProps> = (props) => {
-  const { title, description, visualClassName, className, placementClassName, delay, children } =
-    props;
+const VisualCard: React.FC<IProps> = (props) => {
+  const {
+    title,
+    description,
+    visualClassName,
+    className,
+    children,
+    as,
+    placementClassName,
+    delay,
+  } = props;
 
   return (
-    <PopIn as="li" className={placementClassName} delay={delay} isCard>
+    <PopIn as={as} className={placementClassName} delay={delay} isCard>
       <div
         className={`flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-linear-to-b via-55% to-white shadow-card transition-shadow duration-300 hover:shadow-float ${className}`}
       >
@@ -31,4 +40,4 @@ const FlowCard: React.FC<IProps> = (props) => {
   );
 };
 
-export default FlowCard;
+export default VisualCard;

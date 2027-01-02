@@ -9,3 +9,4 @@ export { default as Pill } from "./pill";
 export { default as PopIn } from "./pop-in";
 export { default as SectionHeader } from "./section-header";
 export { default as StatCard } from "./stat-card";
+export { default as VisualCard } from "./visual-card";

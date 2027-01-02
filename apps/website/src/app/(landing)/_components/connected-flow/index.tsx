@@ -1,6 +1,5 @@
-import { Container, SectionHeader } from "@/components";
+import { Container, SectionHeader, VisualCard } from "@/components";
 
-import FlowCard from "./flow-card";
 import { FLOW_STEPS } from "./flow-steps";
 
 const ConnectedFlow: React.FC = () => {
@@ -14,9 +13,9 @@ const ConnectedFlow: React.FC = () => {
         />
         <ol className="mx-auto grid w-full max-w-147 gap-4 lg:max-w-none lg:grid-cols-2 lg:grid-rows-[minmax(19.375rem,auto)_3.375rem_minmax(19.375rem,auto)] lg:gap-6">
           {FLOW_STEPS.map(({ Illustration, ...step }) => (
-            <FlowCard key={step.title} {...step}>
+            <VisualCard as="li" key={step.title} {...step}>
               <Illustration />
-            </FlowCard>
+            </VisualCard>
           ))}
         </ol>
       </Container>
